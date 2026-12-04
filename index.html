@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HL Bucomaxilo · Novembro 2026</title>
+<title>HL Bucomaxilo · Relatórios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
@@ -232,88 +232,718 @@ footer{font-size:12.5px;color:var(--on-bg-muted);text-align:center;font-weight:5
 @media (max-width:620px){.crow{grid-template-columns:96px 1fr 76px 54px;gap:6px}.opp{grid-template-columns:1fr}.opp .n{grid-row:auto}.opp .act2{grid-column:1}}
 
 .phases.two{grid-template-columns:150px repeat(2,minmax(0,1fr))}
-</style>
-</head>
-<body>
 
+.combo{width:100%;height:auto;display:block}
+.combo .grid{stroke:var(--line);stroke-width:1}
+.combo .ax{font-size:11px;fill:var(--muted);font-family:var(--font);font-weight:600}
+.combo .vl{font-size:11px;fill:var(--ink);font-weight:800;font-family:var(--font);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.combo .ln{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;fill:none}
+.combo .dot{fill:var(--ink)}
+.wtab{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13.5px}
+.wtab th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:center;padding:0 8px;font-weight:700}
+.wtab th:first-child{text-align:left}
+.wtab td{background:var(--tile);padding:10px 8px;text-align:center;font-weight:700}
+.wtab td:first-child{text-align:left;border-radius:12px 0 0 12px}.wtab td:last-child{border-radius:0 12px 12px 0}
+.wtab tr.tot td{background:var(--brand);color:#fff}
+.wtab td.bad{color:var(--warn)} .wtab td.ok{color:var(--good)}
+
+.funnels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fbox{background:var(--tile);border-radius:22px;padding:18px;display:grid;gap:10px;border-top:6px solid var(--c-meta1)}
+.fbox.g{border-top-color:var(--brand)}
+.fbox h3{font-size:15px;font-weight:800;text-transform:uppercase}
+.fbox .small2{font-size:12.5px;color:var(--muted);font-weight:600}
+.ctable2{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13.5px}
+.ctable2 th{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:right;padding:0 10px;font-weight:700}
+.ctable2 th:first-child{text-align:left}
+.ctable2 td{background:var(--tile);padding:10px;text-align:right;font-weight:700}
+.ctable2 td:first-child{text-align:left;border-radius:12px 0 0 12px}.ctable2 td:last-child{border-radius:0 12px 12px 0}
+.ctable2 td small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.ctable2 tr.top td{background:var(--brand);color:#fff}.ctable2 tr.top td small{color:rgba(255,255,255,.8)}
+.agenda{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.agenda li{background:var(--tile);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center}
+.agenda .date{font-weight:800}
+.agenda .who{display:grid;font-size:13.5px;font-weight:700}
+.agenda .who small{font-size:12px;color:var(--muted);font-weight:600}
+.tg{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;background:var(--track);color:var(--ink)}
+.tg.neg{background:var(--warn-soft);color:var(--warn)} .tg.no{background:#f9dfe2;color:#a3243a} .tg.ok{background:var(--good-soft);color:var(--good)}
+@media (max-width:900px){.funnels{grid-template-columns:1fr}}
+
+
+
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 10px;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.tabs-in{max-width:1120px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap}
+.tab{font-family:var(--font);font-size:13.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:10px 18px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:var(--brand);border-color:#fff}
+.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.panel[hidden]{display:none!important}
+.vs2{display:grid;gap:10px}
+.vrow2{display:grid;grid-template-columns:minmax(120px,1.2fr) 1fr 1fr 90px;gap:10px;align-items:center;background:var(--tile);border-radius:14px;padding:12px 14px;font-size:13.5px;font-weight:700}
+.vrow2.h{background:transparent;padding:0 14px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.vrow2 .o{color:var(--muted);text-align:right}
+.vrow2 .n{text-align:right;font-weight:800;font-size:15px}
+.vrow2 .h2{text-align:right}
+.vrow2 small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.bigcmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bc{background:var(--tile);color:var(--ink);border-radius:20px;padding:16px;display:grid;gap:6px}
+.bc .label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.bc .pair{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bc .pair s{text-decoration:none;color:var(--muted);font-weight:700;font-size:15px}
+.bc .pair b{font-size:26px;font-weight:800}
+.bc .chip{justify-self:start;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px}
+.chip.good{background:var(--good-soft);color:var(--good)} .chip.bad{background:var(--warn-soft);color:var(--warn)} .chip.flat{background:var(--track);color:var(--ink)}
+@media (max-width:900px){.bigcmp{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.vrow2{grid-template-columns:1fr 70px 70px 64px;gap:6px;font-size:12.5px}.vrow2 .n{font-size:13.5px}.tab{padding:8px 12px;font-size:12px}}
+
+.kpiw.two{grid-template-columns:1fr 1fr}
+.htab td.ok{color:var(--good)} .htab td.bad{color:var(--warn)}
+.htab tr.part td{opacity:.7}
+@media (max-width:900px){.kpiw.two{grid-template-columns:1fr}}
+.alert.ok{background:var(--good-soft);border-color:var(--good)}
+.alert.ok .eyebrow{color:var(--good)}
+.ctable2 td small{white-space:normal}
+@media (max-width:620px){.ctable2{font-size:12px}.ctable2 th,.ctable2 td{padding-left:6px;padding-right:6px}.ctable2 th{font-size:10px;letter-spacing:.02em}}
+</style>
+<nav class="tabs" aria-label="Período do relatório"><div class="tabs-in" role="tablist">
+  <button class="tab" role="tab" id="t-atu" aria-controls="p-atu" aria-selected="true">23/11 a 04/12</button>
+  <button class="tab" role="tab" id="t-nov" aria-controls="p-nov" aria-selected="false">Novembro</button>
+  <button class="tab" role="tab" id="t-out" aria-controls="p-out" aria-selected="false">Outubro</button>
+  <button class="tab" role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="false">Comparativo</button>
+  <button class="tab" role="tab" id="t-his" aria-controls="p-his" aria-selected="false">Histórico</button>
+</div></nav>
+<div class="panel" id="p-atu" role="tabpanel" aria-labelledby="t-atu">
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
-      <div><div class="eyebrow">Atualização · tráfego pago</div><h1>HL Bucomaxilo · Novembro</h1></div>
-      <div class="period">06 a 16/11/2026 · clínica em férias</div>
+      <div><div class="eyebrow">Atualização · tráfego e comercial</div><h1>23/11 a 04/12</h1></div>
+      <div class="period">Meta e Google até 04/12 · planilha até 03/12</div>
     </div>
     <div class="kpis">
-      <div class="kpi"><span class="label">Investimento</span><span class="value num">R$ 1.075,96</span><span class="sub">Google R$ 691,20 · Meta R$ 384,76</span></div>
-      <div class="kpi"><span class="label">Contatos</span><span class="value num">62</span><span class="sub">30 no Google · 32 no Meta</span></div>
-      <div class="kpi"><span class="label">Custo por contato</span><span class="value num">R$ 17,35</span><span class="sub">média dos dois canais</span></div>
-      <div class="kpi feature"><span class="label">Melhor custo do Google</span><span class="value num">R$ 23,04</span><span class="sub">por conversão · era R$ 28,62</span></div>
+      <div class="kpi"><span class="label">Investimento</span><span class="value num">R$ 1.537,02</span><span class="sub">Google R$ 1.015,38 · Meta R$ 521,64</span></div>
+      <div class="kpi"><span class="label">Leads na planilha</span><span class="value num">79</span><span class="sub">37 responderam · 6 agendaram</span></div>
+      <div class="kpi"><span class="label">Taxa de resposta</span><span class="value num">47%</span><span class="sub">20% nos 12 dias anteriores · média 45%</span></div>
+      <div class="kpi feature"><span class="label">Fechamentos</span><span class="value num">5</span><span class="sub">0 nos 12 dias anteriores</span></div>
     </div>
   </header>
 
-  <section class="alert">
-    <div><div class="eyebrow">Ponto de atenção principal</div><h2>Os contatos das férias ainda não estão na planilha</h2></div>
+  <section class="alert ok">
+    <div><div class="eyebrow">Destaque do período</div><h2>O atendimento voltou ao ritmo e os fechamentos apareceram</h2></div>
     <div class="atrio">
-      <div class="t"><span class="label">Meta · desde 22/10</span><b class="num">98</b><small>conversas iniciadas</small></div>
-      <div class="t"><span class="label">Google · desde 22/10</span><b class="num">58</b><small>conversões</small></div>
-      <div class="t"><span class="label">Registrados na planilha</span><b class="num">0</b><small>último lead em 21/10</small></div>
+      <div class="t"><span class="label">Resposta</span><b class="num">47%</b><small>37 de 79 leads · antes 20%</small></div>
+      <div class="t"><span class="label">Consultas</span><b class="num">7</b><small>de 25/11 a 03/12</small></div>
+      <div class="t"><span class="label">Fecharam</span><b class="num">5</b><small>Helen, Reinaldo, Caroline, Melissa e Ester</small></div>
     </div>
-    <p>São pelo menos <strong>156 contatos</strong> vindos dos anúncios sem registro de resposta ou agendamento. Para virarem consulta na volta, cada um precisa receber retorno com a data de reabertura da agenda e ser anotado na planilha. Sem isso, não conseguimos medir o resultado do período nem decidir o orçamento com segurança.</p>
+    <p>Nos 12 dias anteriores, só 1 em cada 5 contatos respondia e não saiu nenhum fechamento. Agora a resposta está <strong>acima da média da clínica</strong> e 5 pacientes fecharam. Vinicius (indicação) está em negociação e Rayanne (Instagram orgânico) tem consulta em 09/12.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Meta Ads · dia a dia</div><h2>Investimento x conversas por dia</h2></div><span class="pill">04/12 parcial</span></div>
+    <svg viewBox="0 0 760 300" class="combo" role="img" aria-label="Meta Ads de 23/11 a 04/12: barras de investimento por dia e linha de conversas"><line x1="52" x2="726" y1="268.0" y2="268.0" class="grid"/><text x="46" y="272.0" class="ax" text-anchor="end">R$0</text><line x1="52" x2="726" y1="219.2" y2="219.2" class="grid"/><text x="46" y="223.2" class="ax" text-anchor="end">R$20</text><line x1="52" x2="726" y1="170.4" y2="170.4" class="grid"/><text x="46" y="174.4" class="ax" text-anchor="end">R$40</text><line x1="52" x2="726" y1="121.6" y2="121.6" class="grid"/><text x="46" y="125.6" class="ax" text-anchor="end">R$60</text><line x1="52" x2="726" y1="72.8" y2="72.8" class="grid"/><text x="46" y="76.8" class="ax" text-anchor="end">R$80</text><line x1="52" x2="726" y1="24.0" y2="24.0" class="grid"/><text x="46" y="28.0" class="ax" text-anchor="end">R$100</text><text x="732" y="272.0" class="ax">0</text><text x="732" y="223.2" class="ax">2</text><text x="732" y="174.4" class="ax">4</text><text x="732" y="125.6" class="ax">6</text><text x="732" y="76.8" class="ax">8</text><text x="732" y="28.0" class="ax">10</text><rect x="60.4" y="99.5" width="39.3" height="168.5" rx="3" fill="var(--c-meta1)" opacity=".45"><title>23/11: R$ 69,04</title></rect><text x="80.1" y="290" class="ax" text-anchor="middle">23</text><rect x="116.6" y="121.4" width="39.3" height="146.6" rx="3" fill="var(--c-meta1)" opacity=".45"><title>24/11: R$ 60,08</title></rect><text x="136.2" y="290" class="ax" text-anchor="middle">24</text><rect x="172.8" y="168.3" width="39.3" height="99.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>25/11: R$ 40,87</title></rect><text x="192.4" y="290" class="ax" text-anchor="middle">25</text><rect x="228.9" y="207.9" width="39.3" height="60.1" rx="3" fill="var(--c-meta1)" opacity=".45"><title>26/11: R$ 24,63</title></rect><text x="248.6" y="290" class="ax" text-anchor="middle">26</text><rect x="285.1" y="198.1" width="39.3" height="69.9" rx="3" fill="var(--c-meta1)" opacity=".45"><title>27/11: R$ 28,65</title></rect><text x="304.7" y="290" class="ax" text-anchor="middle">27</text><rect x="341.3" y="199.3" width="39.3" height="68.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>28/11: R$ 28,16</title></rect><text x="360.9" y="290" class="ax" text-anchor="middle">28</text><rect x="397.4" y="229.6" width="39.3" height="38.4" rx="3" fill="var(--c-meta1)" opacity=".45"><title>29/11: R$ 15,73</title></rect><text x="417.1" y="290" class="ax" text-anchor="middle">29</text><rect x="453.6" y="67.7" width="39.3" height="200.3" rx="3" fill="var(--c-meta1)" opacity=".45"><title>30/11: R$ 82,11</title></rect><text x="473.2" y="290" class="ax" text-anchor="middle">30</text><rect x="509.8" y="91.3" width="39.3" height="176.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>01/12: R$ 72,41</title></rect><text x="529.4" y="290" class="ax" text-anchor="middle">01</text><rect x="565.9" y="155.9" width="39.3" height="112.1" rx="3" fill="var(--c-meta1)" opacity=".45"><title>02/12: R$ 45,93</title></rect><text x="585.6" y="290" class="ax" text-anchor="middle">02</text><rect x="622.1" y="158.8" width="39.3" height="109.2" rx="3" fill="var(--c-meta1)" opacity=".45"><title>03/12: R$ 44,75</title></rect><text x="641.8" y="290" class="ax" text-anchor="middle">03</text><rect x="678.3" y="245.4" width="39.3" height="22.6" rx="3" fill="var(--c-meta1)" opacity=".45"><title>04/12: R$ 9,28</title></rect><text x="697.9" y="290" class="ax" text-anchor="middle">04</text><polyline class="ln" points="80.1,194.8 136.2,48.4 192.4,170.4 248.6,243.6 304.7,219.2 360.9,219.2 417.1,268.0 473.2,170.4 529.4,170.4 585.6,219.2 641.8,194.8 697.9,219.2"/><circle cx="80.1" cy="194.8" r="3.4" class="dot"/><text x="80.1" y="186.8" class="vl" text-anchor="middle">3</text><circle cx="136.2" cy="48.4" r="3.4" class="dot"/><text x="136.2" y="40.4" class="vl" text-anchor="middle">9</text><circle cx="192.4" cy="170.4" r="3.4" class="dot"/><text x="192.4" y="162.4" class="vl" text-anchor="middle">4</text><circle cx="248.6" cy="243.6" r="3.4" class="dot"/><text x="248.6" y="235.6" class="vl" text-anchor="middle">1</text><circle cx="304.7" cy="219.2" r="3.4" class="dot"/><text x="304.7" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="360.9" cy="219.2" r="3.4" class="dot"/><text x="360.9" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="417.1" cy="268.0" r="3.4" class="dot"/><text x="417.1" y="260.0" class="vl" text-anchor="middle">0</text><circle cx="473.2" cy="170.4" r="3.4" class="dot"/><text x="473.2" y="162.4" class="vl" text-anchor="middle">4</text><circle cx="529.4" cy="170.4" r="3.4" class="dot"/><text x="529.4" y="162.4" class="vl" text-anchor="middle">4</text><circle cx="585.6" cy="219.2" r="3.4" class="dot"/><text x="585.6" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="641.8" cy="194.8" r="3.4" class="dot"/><text x="641.8" y="186.8" class="vl" text-anchor="middle">3</text><circle cx="697.9" cy="219.2" r="3.4" class="dot"/><text x="697.9" y="211.2" class="vl" text-anchor="middle">2</text></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--c-meta1);opacity:.45"></i>Investimento por dia (R$, eixo da esquerda)</span><span><i class="sw" style="background:var(--ink);height:3px;border-radius:2px"></i>Conversas por dia (eixo da direita)</span></div>
+    <div class="sub-eyebrow">Comparado com os 12 dias anteriores</div>
+    <div class="vs2"><div class="vrow2 h"><span>Métrica</span><span class="h2">11 a 22/11</span><span class="h2">23/11 a 04/12</span><span class="h2">Variação</span></div><div class="vrow2"><span>Investido<small>Meta</small></span><span class="o num">R$ 449,84</span><span class="n num">R$ 521,64</span><span class="dl flat">+16%</span></div><div class="vrow2"><span>Conversas<small>Meta</small></span><span class="o num">38</span><span class="n num">36</span><span class="dl flat">-5%</span></div><div class="vrow2"><span>Custo por conversa<small>Meta</small></span><span class="o num">R$ 11,84</span><span class="n num">R$ 14,49</span><span class="dl bad">+22%</span></div><div class="vrow2"><span>Leads na planilha<small>todos os canais · até 03/12</small></span><span class="o num">66</span><span class="n num">79</span><span class="dl good">+20%</span></div><div class="vrow2"><span>Taxa de resposta<small>planilha</small></span><span class="o num">20%</span><span class="n num">47%</span><span class="dl good">+27 p.p.</span></div><div class="vrow2"><span>Fechamentos<small>pela data da consulta</small></span><span class="o num">0</span><span class="n num">5</span><span class="dl good">+5</span></div></div>
+    <p class="note">O Meta investiu 16% a mais e trouxe praticamente o mesmo volume, por isso o custo por conversa subiu para <strong>R$ 14,49</strong>. A entrega caiu de 25 a 29/11 e voltou a partir de 30/11, com cerca de R$ 50 por dia.</p>
   </section>
 
   <div class="row">
     <section class="card">
-      <div class="card-head"><div><div class="eyebrow">06 a 15/11 · comparado com outubro</div><h2>Meta Ads</h2></div><span class="pill warn">Custo subindo</span></div>
+      <div class="card-head"><div><div class="eyebrow">23/11 a 04/12</div><h2>Google Ads</h2></div><span class="pill warn">Limitado pelo orçamento</span></div>
       <div class="stats">
-        <div class="stat"><div class="label">Investido</div><div class="value num">R$ 384,76</div></div>
-        <div class="stat"><div class="label">Conversas</div><div class="value num">32</div></div>
-        <div class="stat"><div class="label">Custo/conversa</div><div class="value num">R$ 12,02</div></div>
+        <div class="stat"><div class="label">Investido</div><div class="value num">R$ 1.015,38</div></div>
+        <div class="stat"><div class="label">Conversões</div><div class="value num">31</div></div>
+        <div class="stat"><div class="label">Custo/conv.</div><div class="value num">R$ 32,75</div></div>
       </div>
-      <div class="legend"><span><i class="sw" style="background:var(--gray)"></i>Outubro (Funil completo)</span><span><i class="sw" style="background:var(--c-meta1)"></i>06 a 15/11</span></div>
-      <div class="cmp"><div class="crow"><span>Custo por conversa</span><div class="cbars"><div class="b"><i style="width:87.8%"></i></div><div><i style="width:100.0%;background:var(--c-meta1)"></i></div></div><div class="v num"><span>R$ 10,55</span><b>R$ 12,02</b></div><span class="dl bad">+14%</span></div><div class="crow"><span>Conversas por dia</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:72.9%;background:var(--c-meta1)"></i></div></div><div class="v num"><span>4,4</span><b>3,2</b></div><span class="dl flat">-27%</span></div><div class="crow"><span>Investimento por dia</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:83.1%;background:var(--c-meta1)"></i></div></div><div class="v num"><span>R$ 46</span><b>R$ 38</b></div><span class="dl flat">-17%</span></div></div>
-      <p class="note">Só o Funil completo está ativo, com orçamento reduzido para as férias. O público já viu os anúncios, em média, <strong>1,55 vez em 10 dias</strong>, a mesma frequência de outubro inteiro. Com o Conselho reprovado, há menos criativos girando e o custo sobe.</p>
+      <div class="legend"><span><i class="sw" style="background:var(--gray)"></i>01 a 24/11</span><span><i class="sw" style="background:var(--brand)"></i>23/11 a 04/12</span></div>
+      <div class="cmp"><div class="crow"><span>Custo por conversão</span><div class="cbars"><div class="b"><i style="width:75.6%"></i></div><div><i style="width:100%;background:var(--brand)"></i></div></div><div class="v num"><span>R$ 24,77</span><b>R$ 32,75</b></div><span class="dl bad">+32%</span></div><div class="crow"><span>Taxa de conversão</span><div class="cbars"><div class="b"><i style="width:100%"></i></div><div><i style="width:83.5%;background:var(--brand)"></i></div></div><div class="v num"><span>20,4%</span><b>17,0%</b></div><span class="dl bad">-3,4 p.p.</span></div><div class="crow"><span>Investimento por dia</span><div class="cbars"><div class="b"><i style="width:70.8%"></i></div><div><i style="width:100%;background:var(--brand)"></i></div></div><div class="v num"><span>R$ 60</span><b>R$ 85</b></div><span class="dl flat">+41%</span></div><div class="crow"><span>Conversões por dia</span><div class="cbars"><div class="b"><i style="width:93.6%"></i></div><div><i style="width:100%;background:var(--brand)"></i></div></div><div class="v num"><span>2,4</span><b>2,6</b></div><span class="dl flat">+7%</span></div></div>
+      <p class="note">182 cliques e 3.355 impressões. Com o orçamento em <strong>R$ 87,50 por dia</strong>, o investimento subiu 47% sobre o período anterior, mas as conversões cresceram pouco e o custo subiu para R$ 32,75. A campanha segue limitada pelo orçamento.</p>
     </section>
     <section class="card">
-      <div class="card-head"><div><div class="eyebrow">06 a 16/11 · comparado com outubro</div><h2>Google Ads</h2></div><span class="pill">Melhor custo da gestão</span></div>
-      <div class="stats">
-        <div class="stat"><div class="label">Investido</div><div class="value num">R$ 691,20</div></div>
-        <div class="stat"><div class="label">Conversões</div><div class="value num">30</div></div>
-        <div class="stat"><div class="label">Custo/conv.</div><div class="value num">R$ 23,04</div></div>
-      </div>
-      <div class="legend"><span><i class="sw" style="background:var(--gray)"></i>Outubro</span><span><i class="sw" style="background:var(--brand)"></i>06 a 16/11</span></div>
-      <div class="cmp"><div class="crow"><span>Custo por conversão</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:80.5%;background:var(--brand)"></i></div></div><div class="v num"><span>R$ 28,62</span><b>R$ 23,04</b></div><span class="dl good">-19%</span></div><div class="crow"><span>Taxa de conversão</span><div class="cbars"><div class="b"><i style="width:86.4%"></i></div><div><i style="width:100.0%;background:var(--brand)"></i></div></div><div class="v num"><span>17,8%</span><b>20,6%</b></div><span class="dl good">+2,8 p.p.</span></div><div class="crow"><span>Conversões por dia</span><div class="cbars"><div class="b"><i style="width:99.3%"></i></div><div><i style="width:100.0%;background:var(--brand)"></i></div></div><div class="v num"><span>2,7</span><b>2,7</b></div><span class="dl flat">igual</span></div><div class="crow"><span>Investimento por dia</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:81.0%;background:var(--brand)"></i></div></div><div class="v num"><span>R$ 78</span><b>R$ 63</b></div><span class="dl flat">-19%</span></div></div>
-      <p class="note">Mesmo volume de conversões por dia, gastando menos. A campanha está <strong>limitada pelo orçamento</strong> e perde 17% das impressões por falta de verba: há mais procura do que investimento.</p>
+      <div class="card-head"><div><div class="eyebrow">Meta Ads · 23/11 a 04/12</div><h2>Criativos</h2></div></div>
+      <table class="ctable2">
+        <thead><tr><th>Criativo</th><th>Invest.</th><th>Conv.</th><th>Custo</th></tr></thead>
+        <tbody>
+          <tr class="top"><td>Conselho<small>nova versão</small></td><td class="num">R$ 158,99</td><td class="num">16</td><td class="num">R$ 9,94</td></tr>
+          <tr><td>Se seu siso já doeu?<small>Laura · 47% da verba</small></td><td class="num">R$ 247,67</td><td class="num">15</td><td class="num">R$ 16,51</td></tr>
+          <tr><td>Vídeo Parestesia<small>Laura</small></td><td class="num">R$ 114,98</td><td class="num">5</td><td class="num">R$ 23,00</td></tr>
+        </tbody>
+      </table>
+      <p class="note">O <strong>Conselho</strong> segue com o menor custo e trouxe quase metade das conversas. O <strong>Se seu siso já doeu?</strong> leva a maior parte da verba e, em novembro, não gerou agendamento. A Parestesia perdeu eficiência no período.</p>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Planilha · leads de 23/11 a 03/12</div><h2>Funil por origem</h2></div></div>
+      <table class="ctable2">
+        <thead><tr><th>Origem</th><th>Leads</th><th>Resp.</th><th>Agend.</th><th>Fech.</th></tr></thead>
+        <tbody>
+          <tr class="top"><td>Google Ads<small>antes 18% de resposta</small></td><td class="num">26</td><td class="num">54%</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr><td>Meta Ads<small>antes 22% de resposta</small></td><td class="num">25</td><td class="num">32%</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>Instagram orgânico<small>Caroline fechou</small></td><td class="num">13</td><td class="num">54%</td><td class="num">2</td><td class="num">1</td></tr>
+          <tr><td>Sem identificação<small>Melissa e Ester fecharam</small></td><td class="num">12</td><td class="num">42%</td><td class="num">0</td><td class="num">2</td></tr>
+          <tr><td>Indicação<small>Reinaldo fechou</small></td><td class="num">3</td><td class="num">100%</td><td class="num">3</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+      <p class="note">A resposta subiu em todas as origens. O ponto fraco é o <strong>agendamento dos leads pagos</strong>: 51 leads de Meta e Google geraram 1 agendamento (Marize, Google). Kelly Vick (Google) tinha consulta em 02/12 e não compareceu.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Consultas e negociações</div><h2>Agenda</h2></div></div>
+      <ul class="agenda">
+        <li><span class="date num">25/11</span><span class="who">Helen<small>lead antigo · setembro</small></span><span class="tg ok">Fechou</span></li>
+        <li><span class="date num">25/11</span><span class="who">Reinaldo<small>lead de 25/11 · indicação</small></span><span class="tg ok">Fechou</span></li>
+        <li><span class="date num">25/11</span><span class="who">Wanderson<small>lead antigo · junho</small></span><span class="tg">Não fechou</span></li>
+        <li><span class="date num">26/11</span><span class="who">Caroline<small>lead de 26/11 · Instagram orgânico</small></span><span class="tg ok">Fechou</span></li>
+        <li><span class="date num">02/12</span><span class="who">Melissa<small>lead de 26/11 · sem identificação</small></span><span class="tg ok">Fechou</span></li>
+        <li><span class="date num">02/12</span><span class="who">Ester<small>lead de novembro · sem identificação</small></span><span class="tg ok">Fechou</span></li>
+        <li><span class="date num">02/12</span><span class="who">Vinicius<small>lead de 01/12 · indicação · compareceu</small></span><span class="tg neg">Em negociação</span></li>
+        <li><span class="date num">02/12</span><span class="who">Kelly Vick<small>lead de 30/11 · Google</small></span><span class="tg no">Faltou</span></li>
+        <li><span class="date num">09/12</span><span class="who">Rayanne<small>lead de 01/12 · Instagram orgânico</small></span><span class="tg">Agendada</span></li>
+        <li><span class="date num">21/12</span><span class="who">Lucileia<small>lead de 31/10</small></span><span class="tg">Agendada</span></li>
+      </ul>
+      <p class="note">Seguem em negociação de novembro: Pedro, Ivane, Aline e Silvana. Matheus (indicação) e Marize (Google) agendaram sem data registrada.</p>
     </section>
   </div>
 
   <section class="card">
     <div class="card-head"><div><div class="eyebrow">Leitura do período</div><h2>Pontos de atenção e ações</h2></div></div>
     <div class="opps">
-      <div class="opp w"><span class="n">1</span><span class="tg2">Comercial · urgente</span><h3>Registrar e responder os contatos das férias</h3><p>156 contatos desde 22/10 sem registro. É a base da agenda da volta.</p><span class="act2">Atualizar a planilha com resposta e agendamento</span></div>
-      <div class="opp w"><span class="n">2</span><span class="tg2">Meta Ads</span><h3>Renovar os criativos</h3><p>Custo por conversa <strong>14% maior</strong> e frequência subindo rápido, com o Conselho fora do ar.</p><span class="act2">Subir versão ajustada do Conselho e mais um criativo novo</span></div>
-      <div class="opp"><span class="n">3</span><span class="tg2">Google Ads</span><h3>Orçamento limitando o resultado</h3><p>Custo por conversão no <strong>melhor nível desde o início</strong>, mas 17% das impressões ficam de fora por verba.</p><span class="act2">Manter nas férias e aumentar até 20% por vez na volta</span></div>
-      <div class="opp"><span class="n">4</span><span class="tg2">Google Ads</span><h3>CTR e posição no topo</h3><p>CTR caiu para <strong>4,92%</strong> (era 5,7% a 5,9% em outubro) e 61% das aparições no topo são perdidas por classificação.</p><span class="act2">Revisar os textos dos anúncios na volta</span></div>
+      <div class="opp"><span class="n">1</span><span class="tg2">Comercial</span><h3>Manter a resposta acima de 45%</h3><p>A resposta foi de <strong>20% para 47%</strong> e saíram 5 fechamentos. Ainda há 4 negociações de novembro e 1 de dezembro abertas.</p><span class="act2">Fechar Vinicius, Pedro, Ivane, Aline e Silvana e remarcar Kelly Vick</span></div>
+      <div class="opp w"><span class="n">2</span><span class="tg2">Meta Ads</span><h3>Volume sem agendamento</h3><p>Custo por conversa subiu para <strong>R$ 14,49</strong> e os 25 leads do Meta no período não agendaram. O Se seu siso já doeu? leva 47% da verba.</p><span class="act2">Tirar verba do Se seu siso já doeu? e concentrar no Conselho</span></div>
+      <div class="opp w"><span class="n">3</span><span class="tg2">Google Ads</span><h3>Mais verba, custo mais alto</h3><p>Com R$ 87,50 por dia, o custo por conversão foi de R$ 24,77 para <strong>R$ 32,75</strong>. O lead do Google responde bem (54%), mas só 1 agendou.</p><span class="act2">Segurar o orçamento e revisar os termos de pesquisa antes de subir mais</span></div>
+      <div class="opp w"><span class="n">4</span><span class="tg2">Planilha</span><h3>Registro de dezembro</h3><p>A aba de dezembro tem <strong>21 leads até 03/12</strong>, só 1 deles em 03/12, enquanto os anúncios seguem gerando contatos todos os dias.</p><span class="act2">Registrar os contatos no mesmo dia para não perder o follow-up</span></div>
+    </div>
+  </section>
+
+  <footer>Advance Digital · HL Bucomaxilo · Atualização de 04/12/2026</footer>
+</div>
+
+</div>
+<div class="panel" id="p-nov" role="tabpanel" aria-labelledby="t-nov" hidden>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div><div class="eyebrow">Relatório mensal · tráfego e comercial</div><h1>HL Bucomaxilo · Novembro</h1></div>
+      <div class="period">Meta e planilha 01 a 30/11 · Google 01 a 24/11</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="label">Investimento Meta</span><span class="value num">R$ 1.213,73</span><span class="sub">01 a 30/11 · Google R$ 1.436,76 até 24/11</span></div>
+      <div class="kpi"><span class="label">Leads na planilha</span><span class="value num">184</span><span class="sub">01 a 30/11 · 47 responderam</span></div>
+      <div class="kpi"><span class="label">Agendamentos</span><span class="value num">10</span><span class="sub">6 compareceram · 2 fecharam · 4 em negociação</span></div>
+      <div class="kpi feature"><span class="label">Taxa de resposta</span><span class="value num">26%</span><span class="sub">47% de 23 a 30/11 · média 45%</span></div>
+    </div>
+  </header>
+
+  <section class="alert">
+    <div><div class="eyebrow">Ponto de atenção principal</div><h2>A resposta voltou a subir, mas o mês segue abaixo da média</h2></div>
+    <div class="atrio">
+      <div class="t"><span class="label">Leads registrados</span><b class="num">184</b><small>de 01 a 30/11</small></div>
+      <div class="t"><span class="label">Responderam no mês</span><b class="num">26%</b><small>47 de 184 · média da clínica 45%</small></div>
+      <div class="t"><span class="label">Última semana</span><b class="num">47%</b><small>27 de 58 leads de 23 a 30/11</small></div>
+    </div>
+    <p>Nas três primeiras semanas, só 1 em cada 5 contatos respondia. Na última semana, <strong>quase metade respondeu</strong> e saíram os 2 primeiros fechamentos de leads do mês. Ainda há <strong>137 contatos ignorados</strong> na planilha. Agendaram 5,4% dos leads, contra 9,8% da média.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Planilha · leads de 01 a 30/11</div><h2>Funil por canal</h2></div></div>
+    <div class="funnels">
+      <div class="fbox"><h3>Meta Ads</h3><div class="hrow"><span>Leads</span><div class="track"><i style="width:100.0%;background:var(--c-meta1)"></i></div><b class="num">69</b></div><div class="hrow"><span>Responderam</span><div class="track"><i style="width:23.2%;background:var(--c-meta1)"></i></div><b class="num">16</b></div><div class="hrow"><span>Agendaram</span><div class="track"><i style="width:5.8%;background:var(--c-meta1)"></i></div><b class="num">4</b></div><div class="hrow"><span>Compareceram</span><div class="track"><i style="width:4.3%;background:var(--c-meta1)"></i></div><b class="num">3</b></div><div class="hrow"><span>Fecharam</span><div class="track"><i style="width:0.0%;background:var(--c-meta1)"></i></div><b class="num">0</b></div>
+        <div class="rates">
+          <div class="rate"><span class="label">Resposta</span><b class="num">23%</b><small>16 de 69</small></div>
+          <div class="rate"><span class="label">Custo/lead</span><b class="num">R$ 17,59</b><small>investido no mês</small></div>
+          <div class="rate"><span class="label">Custo/agend.</span><b class="num">R$ 303</b><small>4 agendamentos</small></div>
+        </div>
+      </div>
+      <div class="fbox g"><h3>Google Ads</h3><div class="hrow"><span>Leads</span><div class="track"><i style="width:100.0%"></i></div><b class="num">48</b></div><div class="hrow"><span>Responderam</span><div class="track"><i style="width:27.1%"></i></div><b class="num">13</b></div><div class="hrow"><span>Agendaram</span><div class="track"><i style="width:4.2%"></i></div><b class="num">2</b></div><div class="hrow"><span>Compareceram</span><div class="track"><i style="width:0.0%"></i></div><b class="num">0</b></div><div class="hrow"><span>Fecharam</span><div class="track"><i style="width:0.0%"></i></div><b class="num">0</b></div>
+        <div class="rates">
+          <div class="rate"><span class="label">Resposta</span><b class="num">27%</b><small>13 de 48</small></div>
+          <div class="rate"><span class="label">Custo/lead</span><b class="num">R$ 44,90</b><small>até 24/11 · 32 leads</small></div>
+          <div class="rate"><span class="label">Custo/agend.</span><b class="num">R$ 1.437</b><small>até 24/11 · 1 agend.</small></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Os dois canais seguem abaixo da média de resposta, o que aponta mais para o atendimento do que para os anúncios. Além deles, vieram 42 leads sem identificação, <strong>23 do Instagram orgânico (1 fechamento)</strong> e 2 indicações (1 fechamento). Custos do Google até 24/11, último dado do mês fechado disponível.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Meta Ads · 01 a 30/11 · dia a dia</div><h2>Investimento x conversas por dia</h2></div><span class="pill">Dados diários da plataforma</span></div>
+    <svg viewBox="0 0 760 300" class="combo" role="img" aria-label="Meta Ads por dia em novembro: barras de investimento e linha de conversas"><line x1="52" x2="726" y1="268.0" y2="268.0" class="grid"/><text x="46" y="272.0" class="ax" text-anchor="end">R$0</text><line x1="52" x2="726" y1="219.2" y2="219.2" class="grid"/><text x="46" y="223.2" class="ax" text-anchor="end">R$20</text><line x1="52" x2="726" y1="170.4" y2="170.4" class="grid"/><text x="46" y="174.4" class="ax" text-anchor="end">R$40</text><line x1="52" x2="726" y1="121.6" y2="121.6" class="grid"/><text x="46" y="125.6" class="ax" text-anchor="end">R$60</text><line x1="52" x2="726" y1="72.8" y2="72.8" class="grid"/><text x="46" y="76.8" class="ax" text-anchor="end">R$80</text><line x1="52" x2="726" y1="24.0" y2="24.0" class="grid"/><text x="46" y="28.0" class="ax" text-anchor="end">R$100</text><text x="732" y="272.0" class="ax">0</text><text x="732" y="223.2" class="ax">2</text><text x="732" y="174.4" class="ax">4</text><text x="732" y="125.6" class="ax">6</text><text x="732" y="76.8" class="ax">8</text><text x="732" y="28.0" class="ax">10</text><rect x="55.4" y="192.2" width="15.7" height="75.8" rx="3" fill="var(--c-meta1)" opacity=".45"><title>01/11: R$ 31,05</title></rect><text x="63.2" y="290" class="ax" text-anchor="middle">01</text><rect x="77.8" y="165.6" width="15.7" height="102.4" rx="3" fill="var(--c-meta1)" opacity=".45"><title>02/11: R$ 41,96</title></rect><rect x="100.3" y="127.3" width="15.7" height="140.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>03/11: R$ 57,66</title></rect><text x="108.2" y="290" class="ax" text-anchor="middle">03</text><rect x="122.8" y="149.4" width="15.7" height="118.6" rx="3" fill="var(--c-meta1)" opacity=".45"><title>04/11: R$ 48,61</title></rect><rect x="145.2" y="195.8" width="15.7" height="72.2" rx="3" fill="var(--c-meta1)" opacity=".45"><title>05/11: R$ 29,60</title></rect><text x="153.1" y="290" class="ax" text-anchor="middle">05</text><rect x="167.7" y="169.3" width="15.7" height="98.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>06/11: R$ 40,46</title></rect><rect x="190.2" y="200.3" width="15.7" height="67.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>07/11: R$ 27,76</title></rect><text x="198.0" y="290" class="ax" text-anchor="middle">07</text><rect x="212.6" y="216.3" width="15.7" height="51.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>08/11: R$ 21,20</title></rect><rect x="235.1" y="115.2" width="15.7" height="152.8" rx="3" fill="var(--c-meta1)" opacity=".45"><title>09/11: R$ 62,61</title></rect><text x="243.0" y="290" class="ax" text-anchor="middle">09</text><rect x="257.6" y="137.2" width="15.7" height="130.8" rx="3" fill="var(--c-meta1)" opacity=".45"><title>10/11: R$ 53,61</title></rect><rect x="280.0" y="169.0" width="15.7" height="99.0" rx="3" fill="var(--c-meta1)" opacity=".45"><title>11/11: R$ 40,58</title></rect><text x="287.9" y="290" class="ax" text-anchor="middle">11</text><rect x="302.5" y="204.4" width="15.7" height="63.6" rx="3" fill="var(--c-meta1)" opacity=".45"><title>12/11: R$ 26,08</title></rect><rect x="325.0" y="165.5" width="15.7" height="102.5" rx="3" fill="var(--c-meta1)" opacity=".45"><title>13/11: R$ 42,01</title></rect><text x="332.8" y="290" class="ax" text-anchor="middle">13</text><rect x="347.4" y="186.4" width="15.7" height="81.6" rx="3" fill="var(--c-meta1)" opacity=".45"><title>14/11: R$ 33,43</title></rect><rect x="369.9" y="177.7" width="15.7" height="90.3" rx="3" fill="var(--c-meta1)" opacity=".45"><title>15/11: R$ 37,02</title></rect><text x="377.8" y="290" class="ax" text-anchor="middle">15</text><rect x="392.4" y="165.8" width="15.7" height="102.2" rx="3" fill="var(--c-meta1)" opacity=".45"><title>16/11: R$ 41,90</title></rect><rect x="414.8" y="123.5" width="15.7" height="144.5" rx="3" fill="var(--c-meta1)" opacity=".45"><title>17/11: R$ 59,24</title></rect><text x="422.7" y="290" class="ax" text-anchor="middle">17</text><rect x="437.3" y="182.4" width="15.7" height="85.6" rx="3" fill="var(--c-meta1)" opacity=".45"><title>18/11: R$ 35,09</title></rect><rect x="459.8" y="187.7" width="15.7" height="80.3" rx="3" fill="var(--c-meta1)" opacity=".45"><title>19/11: R$ 32,92</title></rect><text x="467.6" y="290" class="ax" text-anchor="middle">19</text><rect x="482.2" y="186.7" width="15.7" height="81.3" rx="3" fill="var(--c-meta1)" opacity=".45"><title>20/11: R$ 33,32</title></rect><rect x="504.7" y="169.4" width="15.7" height="98.6" rx="3" fill="var(--c-meta1)" opacity=".45"><title>21/11: R$ 40,41</title></rect><text x="512.6" y="290" class="ax" text-anchor="middle">21</text><rect x="527.2" y="200.1" width="15.7" height="67.9" rx="3" fill="var(--c-meta1)" opacity=".45"><title>22/11: R$ 27,84</title></rect><rect x="549.6" y="99.5" width="15.7" height="168.5" rx="3" fill="var(--c-meta1)" opacity=".45"><title>23/11: R$ 69,04</title></rect><text x="557.5" y="290" class="ax" text-anchor="middle">23</text><rect x="572.1" y="121.4" width="15.7" height="146.6" rx="3" fill="var(--c-meta1)" opacity=".45"><title>24/11: R$ 60,08</title></rect><rect x="594.6" y="168.3" width="15.7" height="99.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>25/11: R$ 40,87</title></rect><text x="602.4" y="290" class="ax" text-anchor="middle">25</text><rect x="617.0" y="207.9" width="15.7" height="60.1" rx="3" fill="var(--c-meta1)" opacity=".45"><title>26/11: R$ 24,63</title></rect><rect x="639.5" y="198.1" width="15.7" height="69.9" rx="3" fill="var(--c-meta1)" opacity=".45"><title>27/11: R$ 28,65</title></rect><text x="647.4" y="290" class="ax" text-anchor="middle">27</text><rect x="662.0" y="199.3" width="15.7" height="68.7" rx="3" fill="var(--c-meta1)" opacity=".45"><title>28/11: R$ 28,16</title></rect><rect x="684.4" y="229.6" width="15.7" height="38.4" rx="3" fill="var(--c-meta1)" opacity=".45"><title>29/11: R$ 15,73</title></rect><text x="692.3" y="290" class="ax" text-anchor="middle">29</text><rect x="706.9" y="67.7" width="15.7" height="200.3" rx="3" fill="var(--c-meta1)" opacity=".45"><title>30/11: R$ 82,11</title></rect><polyline class="ln" points="63.2,219.2 85.7,194.8 108.2,170.4 130.6,219.2 153.1,219.2 175.6,243.6 198.0,243.6 220.5,170.4 243.0,72.8 265.4,219.2 287.9,268.0 310.4,146.0 332.8,219.2 355.3,170.4 377.8,146.0 400.2,170.4 422.7,48.4 445.2,194.8 467.6,243.6 490.1,243.6 512.6,194.8 535.0,243.6 557.5,194.8 580.0,48.4 602.4,170.4 624.9,243.6 647.4,219.2 669.8,219.2 692.3,268.0 714.8,170.4"/><circle cx="63.2" cy="219.2" r="3.4" class="dot"/><text x="63.2" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="85.7" cy="194.8" r="3.4" class="dot"/><text x="85.7" y="186.8" class="vl" text-anchor="middle">3</text><circle cx="108.2" cy="170.4" r="3.4" class="dot"/><text x="108.2" y="162.4" class="vl" text-anchor="middle">4</text><circle cx="130.6" cy="219.2" r="3.4" class="dot"/><text x="130.6" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="153.1" cy="219.2" r="3.4" class="dot"/><text x="153.1" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="175.6" cy="243.6" r="3.4" class="dot"/><text x="175.6" y="235.6" class="vl" text-anchor="middle">1</text><circle cx="198.0" cy="243.6" r="3.4" class="dot"/><text x="198.0" y="235.6" class="vl" text-anchor="middle">1</text><circle cx="220.5" cy="170.4" r="3.4" class="dot"/><text x="220.5" y="162.4" class="vl" text-anchor="middle">4</text><circle cx="243.0" cy="72.8" r="3.4" class="dot"/><text x="243.0" y="64.8" class="vl" text-anchor="middle">8</text><circle cx="265.4" cy="219.2" r="3.4" class="dot"/><text x="265.4" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="287.9" cy="268.0" r="3.4" class="dot"/><text x="287.9" y="260.0" class="vl" text-anchor="middle">0</text><circle cx="310.4" cy="146.0" r="3.4" class="dot"/><text x="310.4" y="138.0" class="vl" text-anchor="middle">5</text><circle cx="332.8" cy="219.2" r="3.4" class="dot"/><text x="332.8" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="355.3" cy="170.4" r="3.4" class="dot"/><text x="355.3" y="162.4" class="vl" text-anchor="middle">4</text><circle cx="377.8" cy="146.0" r="3.4" class="dot"/><text x="377.8" y="138.0" class="vl" text-anchor="middle">5</text><circle cx="400.2" cy="170.4" r="3.4" class="dot"/><text x="400.2" y="162.4" class="vl" text-anchor="middle">4</text><circle cx="422.7" cy="48.4" r="3.4" class="dot"/><text x="422.7" y="40.4" class="vl" text-anchor="middle">9</text><circle cx="445.2" cy="194.8" r="3.4" class="dot"/><text x="445.2" y="186.8" class="vl" text-anchor="middle">3</text><circle cx="467.6" cy="243.6" r="3.4" class="dot"/><text x="467.6" y="235.6" class="vl" text-anchor="middle">1</text><circle cx="490.1" cy="243.6" r="3.4" class="dot"/><text x="490.1" y="235.6" class="vl" text-anchor="middle">1</text><circle cx="512.6" cy="194.8" r="3.4" class="dot"/><text x="512.6" y="186.8" class="vl" text-anchor="middle">3</text><circle cx="535.0" cy="243.6" r="3.4" class="dot"/><text x="535.0" y="235.6" class="vl" text-anchor="middle">1</text><circle cx="557.5" cy="194.8" r="3.4" class="dot"/><text x="557.5" y="186.8" class="vl" text-anchor="middle">3</text><circle cx="580.0" cy="48.4" r="3.4" class="dot"/><text x="580.0" y="40.4" class="vl" text-anchor="middle">9</text><circle cx="602.4" cy="170.4" r="3.4" class="dot"/><text x="602.4" y="162.4" class="vl" text-anchor="middle">4</text><circle cx="624.9" cy="243.6" r="3.4" class="dot"/><text x="624.9" y="235.6" class="vl" text-anchor="middle">1</text><circle cx="647.4" cy="219.2" r="3.4" class="dot"/><text x="647.4" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="669.8" cy="219.2" r="3.4" class="dot"/><text x="669.8" y="211.2" class="vl" text-anchor="middle">2</text><circle cx="692.3" cy="268.0" r="3.4" class="dot"/><text x="692.3" y="260.0" class="vl" text-anchor="middle">0</text><circle cx="714.8" cy="170.4" r="3.4" class="dot"/><text x="714.8" y="162.4" class="vl" text-anchor="middle">4</text></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--c-meta1);opacity:.45"></i>Investimento por dia (R$, eixo da esquerda)</span><span><i class="sw" style="background:var(--ink);height:3px;border-radius:2px"></i>Conversas por dia (eixo da direita)</span></div>
+    <div class="scroll">
+      <table class="wtab">
+        <thead><tr><th>Semana</th><th>Investido</th><th>Conversas</th><th>Custo/conv.</th><th class="hide-sm">Por dia</th></tr></thead>
+        <tbody>
+          <tr><td>01 a 07/11</td><td class="num">R$ 277,10</td><td class="num">15</td><td class="num bad">R$ 18,47</td><td class="num hide-sm">2,1</td></tr>
+          <tr><td>08 a 14/11</td><td class="num">R$ 279,52</td><td class="num">25</td><td class="num ok">R$ 11,18</td><td class="num hide-sm">3,6</td></tr>
+          <tr><td>15 a 21/11</td><td class="num">R$ 279,90</td><td class="num">26</td><td class="num ok">R$ 10,77</td><td class="num hide-sm">3,7</td></tr>
+          <tr><td>22 a 28/11</td><td class="num">R$ 279,27</td><td class="num">22</td><td class="num">R$ 12,69</td><td class="num hide-sm">3,1</td></tr>
+          <tr><td>29 e 30/11</td><td class="num">R$ 97,84</td><td class="num">4</td><td class="num bad">R$ 24,46</td><td class="num hide-sm">2,0</td></tr>
+          <tr class="tot"><td>Novembro</td><td class="num">R$ 1.213,73</td><td class="num">92</td><td class="num">R$ 13,19</td><td class="num hide-sm">3,1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-eyebrow">Semana fechada · 23 a 29/11 x 16 a 22/11</div>
+    <div class="vs2"><div class="vrow2 h"><span>Métrica</span><span class="h2">16 a 22/11</span><span class="h2">23 a 29/11</span><span class="h2">Variação</span></div><div class="vrow2"><span>Investido<small>Meta</small></span><span class="o num">R$ 270,72</span><span class="n num">R$ 267,16</span><span class="dl flat">-1%</span></div><div class="vrow2"><span>Conversas<small>Meta</small></span><span class="o num">22</span><span class="n num">21</span><span class="dl flat">-5%</span></div><div class="vrow2"><span>Custo por conversa<small>Meta</small></span><span class="o num">R$ 12,31</span><span class="n num">R$ 12,72</span><span class="dl flat">+3%</span></div><div class="vrow2"><span>Leads na planilha<small>pela data de entrada</small></span><span class="o num">42</span><span class="n num">51</span><span class="dl good">+21%</span></div><div class="vrow2"><span>Taxa de resposta<small>planilha</small></span><span class="o num">19%</span><span class="n num">51%</span><span class="dl good">+32 p.p.</span></div></div>
+    <p class="note">O custo ficou estável perto de <strong>R$ 12,50</strong> nas duas últimas semanas. O ponto de atenção é o fim do mês: <strong>de 25 a 29/11 o investimento caiu para cerca de R$ 28 por dia</strong> e saíram 1,8 conversa por dia. Em 30/11 a entrega voltou: R$ 82,11 e 4 conversas.</p>
+  </section>
+
+  <div class="row">
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Novembro inteiro · comparado com outubro</div><h2>Meta Ads</h2></div><span class="pill warn">Custo acima de outubro</span></div>
+      <div class="stats">
+        <div class="stat"><div class="label">Investido</div><div class="value num">R$ 1.213,73</div></div>
+        <div class="stat"><div class="label">Conversas</div><div class="value num">92</div></div>
+        <div class="stat"><div class="label">Custo/conversa</div><div class="value num">R$ 13,19</div></div>
+      </div>
+      <div class="legend"><span><i class="sw" style="background:var(--gray)"></i>Outubro (Funil completo)</span><span><i class="sw" style="background:var(--c-meta1)"></i>Novembro</span></div>
+      <div class="cmp"><div class="crow"><span>Custo por conversa</span><div class="cbars"><div class="b"><i style="width:80.0%"></i></div><div><i style="width:100.0%;background:var(--c-meta1)"></i></div></div><div class="v num"><span>R$ 10,55</span><b>R$ 13,19</b></div><span class="dl bad">+25%</span></div><div class="crow"><span>Conversas por dia</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:69.7%;background:var(--c-meta1)"></i></div></div><div class="v num"><span>4,4</span><b>3,1</b></div><span class="dl bad">-30%</span></div><div class="crow"><span>Investimento por dia</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:87.9%;background:var(--c-meta1)"></i></div></div><div class="v num"><span>R$ 46</span><b>R$ 40</b></div><span class="dl flat">-12%</span></div></div>
+      <p class="note">Só o Funil completo teve gasto. Alcance de <strong>69 mil pessoas</strong>, frequência de 1,66 e CTR de 0,68%. A nova versão do Conselho está ativa e tem o menor custo do mês. A versão antiga segue com problema na plataforma, sem veicular.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">01 a 24/11 · último fechamento disponível</div><h2>Google Ads</h2></div><span class="pill warn">Limitado pelo orçamento</span></div>
+      <div class="stats">
+        <div class="stat"><div class="label">Investido</div><div class="value num">R$ 1.436,76</div></div>
+        <div class="stat"><div class="label">Conversões</div><div class="value num">58</div></div>
+        <div class="stat"><div class="label">Custo/conv.</div><div class="value num">R$ 24,77</div></div>
+      </div>
+      <div class="legend"><span><i class="sw" style="background:var(--gray)"></i>Outubro</span><span><i class="sw" style="background:var(--brand)"></i>Novembro</span></div>
+      <div class="cmp"><div class="crow"><span>Custo por conversão</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:86.5%;background:var(--brand)"></i></div></div><div class="v num"><span>R$ 28,62</span><b>R$ 24,77</b></div><span class="dl good">-13%</span></div><div class="crow"><span>Taxa de conversão</span><div class="cbars"><div class="b"><i style="width:87.3%"></i></div><div><i style="width:100.0%;background:var(--brand)"></i></div></div><div class="v num"><span>17,8%</span><b>20,4%</b></div><span class="dl good">+2,6 p.p.</span></div><div class="crow"><span>Conversões por dia</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:89.3%;background:var(--brand)"></i></div></div><div class="v num"><span>2,7</span><b>2,4</b></div><span class="dl flat">-11%</span></div><div class="crow"><span>Investimento por dia</span><div class="cbars"><div class="b"><i style="width:100.0%"></i></div><div><i style="width:77.2%;background:var(--brand)"></i></div></div><div class="v num"><span>R$ 78</span><b>R$ 60</b></div><span class="dl flat">-23%</span></div></div>
+      <p class="note">285 cliques com CTR de 5,58%. A campanha perde <strong>35% das impressões por falta de verba</strong>, o dobro do início do mês. Há mais procura do que orçamento. Números de 01 a 24/11. O período de 23/11 a 04/12 está na primeira aba.</p>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Meta Ads · leads de novembro</div><h2>Criativos x resultado</h2></div></div>
+      <table class="ctable2">
+        <thead><tr><th>Criativo</th><th>Leads</th><th>Agend.</th><th>Custo/conv.</th></tr></thead>
+        <tbody>
+          <tr class="top"><td>Conselho<small>nova versão · R$ 329 investidos</small></td><td class="num">29</td><td class="num">1</td><td class="num">R$ 10,28</td></tr>
+          <tr><td>Se seu siso já doeu?<small>Laura · R$ 602 investidos</small></td><td class="num">23</td><td class="num">0</td><td class="num">R$ 18,24</td></tr>
+          <tr><td>Vídeo Parestesia<small>Laura · R$ 283 investidos</small></td><td class="num">13</td><td class="num">0</td><td class="num">R$ 10,47</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Leads e agendamentos pela planilha. Custo pela plataforma, de 01 a 30/11. O <strong>Se seu siso já doeu?</strong> levou metade da verba com o custo mais alto e nenhum agendamento. O <strong>Conselho</strong> traz mais leads, o único agendamento e o menor custo.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Consultas e negociações</div><h2>Agenda</h2></div></div>
+      <ul class="agenda">
+        <li><span class="date num">06/11</span><span class="who">Pedro<small>lead de 06/11 · sem identificação · compareceu</small></span><span class="tg neg">Em negociação</span></li>
+        <li><span class="date num">16/11</span><span class="who">Ivane<small>lead de 16/11 · Meta · compareceu</small></span><span class="tg neg">Em negociação</span></li>
+        <li><span class="date num">18/11</span><span class="who">Aline<small>lead de 18/11 · Meta · compareceu</small></span><span class="tg neg">Em negociação</span></li>
+        <li><span class="date num">22/11</span><span class="who">Silvana<small>lead de 22/11 · Meta · compareceu</small></span><span class="tg neg">Em negociação</span></li>
+        <li><span class="date num">24/11</span><span class="who">Bruna Maria<small>lead antigo · agosto</small></span><span class="tg no">Faltou</span></li>
+        <li><span class="date num">25/11</span><span class="who">Helen<small>lead antigo · setembro · compareceu</small></span><span class="tg ok">Fechou</span></li>
+        <li><span class="date num">25/11</span><span class="who">Wanderson<small>lead antigo · junho · compareceu</small></span><span class="tg">Não fechou</span></li>
+        <li><span class="date num">25/11</span><span class="who">Reinaldo<small>lead de 25/11 · indicação · compareceu</small></span><span class="tg ok">Fechou</span></li>
+        <li><span class="date num">26/11</span><span class="who">Caroline<small>lead de 26/11 · Instagram orgânico · compareceu</small></span><span class="tg ok">Fechou</span></li>
+        <li><span class="date num">26/11</span><span class="who">Izabella<small>lead antigo · fevereiro</small></span><span class="tg">Sem status</span></li>
+        <li><span class="date num">21/12</span><span class="who">Lucileia<small>lead de 31/10</small></span><span class="tg">Agendada</span></li>
+      </ul>
+      <p class="note"><strong>3 fechamentos no mês</strong>, com 8 consultas realizadas. Sarah (Meta), Diogenes e Marize (Google) e Matheus (indicação) agendaram, sem comparecimento registrado. Datas de Pedro, Ivane, Aline, Silvana, Reinaldo e Caroline são do primeiro contato.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Leitura do mês</div><h2>Pontos de atenção e ações</h2></div></div>
+    <div class="opps">
+      <div class="opp w"><span class="n">1</span><span class="tg2">Comercial</span><h3>Manter o ritmo da última semana</h3><p>A resposta foi de <strong>19% para 51%</strong> na última semana, mas o mês fecha em 26%, contra 45% da média. Agendaram 5,4% dos leads, contra 9,8%. Ficaram 137 contatos ignorados.</p><span class="act2">Seguir com o follow-up diário e retomar os 137 sem resposta</span></div>
+      <div class="opp w"><span class="n">2</span><span class="tg2">Meta Ads</span><h3>Entrega oscilou no fim do mês</h3><p>De 25 a 29/11 o investimento caiu para <strong>R$ 28 por dia</strong> e o custo subiu para R$ 15,34. Voltou a entregar em 30/11. O custo do mês ficou <strong>25% acima de outubro</strong>.</p><span class="act2">Conferir orçamento e entrega e tirar verba do Se seu siso já doeu?</span></div>
+      <div class="opp"><span class="n">3</span><span class="tg2">Google Ads</span><h3>Orçamento limitando o resultado</h3><p>Até 24/11, custo por conversão de <strong>R$ 24,77</strong>, abaixo de outubro, mas 35% das impressões ficaram de fora por verba.</p><span class="act2">Aumentar o orçamento até 20% por vez</span></div>
+      <div class="opp"><span class="n">4</span><span class="tg2">Consultas</span><h3>Longe da meta de 27 consultas</h3><p>Novembro fechou com <strong>8 consultas e 3 fechamentos</strong>, contra 24 e 17 da média. Ficaram 4 pacientes em negociação e 4 agendados sem consulta registrada.</p><span class="act2">Fechar Pedro, Ivane, Aline e Silvana</span></div>
     </div>
   </section>
 
   <section class="card">
-    <div class="card-head"><div><div class="eyebrow">Próximas semanas</div><h2>Durante as férias e na volta</h2></div></div>
+    <div class="card-head"><div><div class="eyebrow">Próximas semanas</div><h2>Próximos passos</h2></div></div>
     <div class="phases two">
       <div class="ph-head-empty"></div>
-      <div class="ph-h p2"><b>Durante as férias</b><small>Agora</small></div>
+      <div class="ph-h p2"><b>Agora</b><small>Fim de novembro</small></div>
       <div class="ph-h p3"><b>Na volta</b><small>Reabertura da agenda</small></div>
       <div class="lane"><i style="background:var(--c-meta1)"></i>Meta Ads</div>
-      <div class="cell"><span class="st down">Orçamento reduzido</span><p>Manter o Funil completo e <strong>renovar os criativos</strong> para segurar o custo.</p></div>
+      <div class="cell"><span class="st down">Ajustar</span><p>Conferir a <strong>entrega desde 25/11</strong>, priorizar Conselho e Parestesia e reduzir o Se seu siso já doeu?.</p></div>
       <div class="cell"><span class="st up">Testar</span><p>Retomar a verba e subir a <strong>campanha de teste de públicos</strong>.</p></div>
       <div class="lane"><i style="background:var(--brand)"></i>Google Ads</div>
-      <div class="cell"><span class="st keep">Manter</span><p>Campanha no melhor custo da gestão. <strong>Sem alterações</strong>.</p></div>
-      <div class="cell"><span class="st up">Escalar</span><p>Aumentar o orçamento aos poucos e <strong>revisar os anúncios</strong>.</p></div>
+      <div class="cell"><span class="st up">Ampliar verba</span><p>Custo baixo e perda de 35% por orçamento. <strong>Aumentar até 20% por vez</strong>.</p></div>
+      <div class="cell"><span class="st up">Otimizar</span><p><strong>Revisar os textos dos anúncios</strong> e seguir escalando se o custo se mantiver.</p></div>
       <div class="lane"><i style="background:var(--good)"></i>Comercial</div>
-      <div class="cell"><span class="st focus">Registrar</span><p>Responder os contatos e <strong>agendar para a volta</strong>. Tudo anotado na planilha.</p></div>
+      <div class="cell"><span class="st focus">Follow-up</span><p>Manter a resposta acima de 45%, retomar os <strong>137 contatos sem resposta</strong> e fechar as 4 negociações.</p></div>
       <div class="cell"><span class="st focus">Fechar</span><p>Agenda cheia e <strong>follow-up</strong> de quem entrou durante as férias.</p></div>
     </div>
   </section>
 
-  <footer>Advance Digital · HL Bucomaxilo · Atualização de 06 a 16/11/2026</footer>
+  <footer>Advance Digital · HL Bucomaxilo · Novembro fechado · atualizado em 04/12/2026</footer>
 </div>
-</body>
+
+</div>
+<div class="panel" id="p-out" role="tabpanel" aria-labelledby="t-out" hidden>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div><div class="eyebrow">Relatório mensal · tráfego e comercial</div><h1>HL Bucomaxilo · Outubro</h1></div>
+      <div class="period">01 a 31/10/2026 · atendimento até 21/10, férias a partir de 22/10</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="label">Investimento em outubro</span><span class="value num">R$ 4.157,17</span><span class="sub">Google R$ 2.403,67 · Meta R$ 1.753,50</span></div>
+      <div class="kpi"><span class="label">Leads na planilha</span><span class="value num">234</span><span class="sub">49% responderam</span></div>
+      <div class="kpi"><span class="label">Agendamentos</span><span class="value num">16</span><span class="sub">de leads que entraram em outubro</span></div>
+      <div class="kpi feature"><span class="label">Fechamentos no mês</span><span class="value num">18</span><span class="sub">11 de leads da nova gestão</span></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Os 18 fechamentos de outubro</div><h2>Quando cada lead entrou</h2></div><span class="pill">11 de 18 são leads da gestão</span></div>
+    <div class="row">
+      <div class="hist">
+        <div class="sub-eyebrow">Mês de entrada do lead</div>
+        <div class="vcols" role="img" aria-label="Fechamentos por mês de entrada do lead: 2025 2, julho 2, agosto 3, setembro 4, outubro 7">
+          <div class="vc"><b class="num">2</b><i style="height:43px"></i></div>
+          <div class="vc"><b class="num">2</b><i style="height:43px"></i></div>
+          <div class="vc"><b class="num">3</b><i style="height:64px"></i></div>
+          <div class="vc g"><b class="num">4</b><i style="height:86px"></i></div>
+          <div class="vc g"><b class="num">7</b><i style="height:150px"></i></div>
+        </div>
+        <div class="vlabels"><span>2025<small>Carolina, Larissa</small></span><span>Jul<small>Yasmin, Esdras</small></span><span>Ago<small>Sarah L., Roger, Bryanee</small></span><span>Set<small>Naiara, Bryan, Rebeca, Dayane</small></span><span>Out<small>5 de anúncio, 1 sem ID, 1 indicação</small></span></div>
+        <div class="legend"><span><i class="sw" style="background:var(--gray)"></i>Leads anteriores</span><span><i class="sw" style="background:var(--good)"></i>Leads da gestão (desde 26/09)</span></div>
+      </div>
+      <div class="hist">
+        <div class="sub-eyebrow">Origem do lead</div>
+        <div class="hrow"><span>Google Ads</span><div class="track"><i style="width:100%"></i></div><b class="num">6</b></div>
+        <div class="hrow"><span>Meta Ads</span><div class="track"><i style="width:66.7%;background:var(--c-meta1)"></i></div><b class="num">4</b></div>
+        <div class="hrow"><span>Sem ID</span><div class="track"><i style="width:33.3%;background:var(--gray)"></i></div><b class="num">2</b></div>
+        <div class="hrow"><span>Instagram</span><div class="track"><i style="width:16.7%;background:var(--gray)"></i></div><b class="num">1</b></div>
+        <div class="hrow"><span>Indicação</span><div class="track"><i style="width:16.7%;background:var(--gray)"></i></div><b class="num">1</b></div>
+        <div class="hrow"><span>Não registrada</span><div class="track"><i style="width:66.7%;background:var(--gray)"></i></div><b class="num">4</b></div>
+        <p class="note">O Google é a origem que mais fechou no mês, com 6 pacientes. O Meta vem em seguida, com 4.</p>
+      </div>
+    </div>
+    <p class="note">Um fechamento de outubro nem sempre é um lead de outubro. Separando pela data de entrada: <strong>7 vieram de leads antigos que voltaram</strong> e <strong>11 de leads que entraram já na nova gestão</strong>. Destes, 8 vieram de anúncio (4 do Google e 4 do Meta), cerca de <strong>R$ 32 mil em tratamentos</strong> pelo ticket médio de R$ 4.000, quase <strong>8 vezes o investimento do mês</strong>.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Ajustes do mês</div><h2>O que fizemos em outubro</h2></div></div>
+    <div class="acts">
+      <div class="act"><span class="when">Meta Ads</span><h3>Estrutura aberta pausada</h3><p>A campanha trazia conversas baratas, mas os feedbacks do atendimento mostraram que esses contatos não avançavam. Depois de confirmar, pausamos.</p><span class="res">83 conversas, 0 fechamentos</span></div>
+      <div class="act"><span class="when">Meta Ads</span><h3>Conselho no Funil completo</h3><p>Adicionamos um novo criativo do Conselho na campanha de Funil completo, que concentra a verba agora.</p><span class="res">Conselho: 54 leads e 1 fechamento</span></div>
+      <div class="act g"><span class="when">Google Ads</span><h3>Palavras-chave estabilizadas</h3><p>Ajustamos as palavras-chave para buscar mais intenção de cirurgia. Depois da recalibração, a campanha estabilizou.</p><span class="res">Custo por conversão de R$ 41,32 para R$ 22,87</span></div>
+    </div>
+  </section>
+
+  <div class="row">
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Outubro inteiro</div><h2>Meta Ads</h2></div><span class="pill">2 fechamentos · 1 em negociação</span></div>
+      <div class="stats">
+        <div class="stat"><div class="label">Investido</div><div class="value num">R$ 1.753,50</div></div>
+        <div class="stat"><div class="label">Conversas</div><div class="value num">219</div></div>
+        <div class="stat"><div class="label">Custo/conversa</div><div class="value num">R$ 8,01</div></div>
+      </div>
+      <div class="hist">
+        <div class="sub-eyebrow">Funil na planilha · leads de 01 a 21/10</div>
+        <div class="hrow"><span>Leads</span><div class="track"><i style="width:100%;background:var(--c-meta1)"></i></div><b class="num">129</b></div>
+        <div class="hrow"><span>Responderam</span><div class="track"><i style="width:38%;background:var(--c-meta1)"></i></div><b class="num">49</b></div>
+        <div class="hrow"><span>Agendaram</span><div class="track"><i style="width:3.9%;background:var(--c-meta1)"></i></div><b class="num">5</b></div>
+        <div class="hrow"><span>Compareceram</span><div class="track"><i style="width:2.3%;background:var(--c-meta1)"></i></div><b class="num">3</b></div>
+        <div class="hrow"><span>Fecharam</span><div class="track"><i style="width:1.6%;background:var(--c-meta1)"></i></div><b class="num">2</b></div>
+      </div>
+      <div class="rates">
+        <div class="rate"><span class="label">Custo/lead</span><b class="num">R$ 10,32</b><small>até 21/10</small></div>
+        <div class="rate"><span class="label">Custo/agend.</span><b class="num">R$ 266</b><small>até 21/10</small></div>
+        <div class="rate"><span class="label">Custo/fech.</span><b class="num">R$ 666</b><small>até 21/10</small></div>
+      </div>
+      <p class="note">Volume alto e barato, mas só 4% dos leads agendam. Por isso o foco do mês foi trocar volume por qualidade. Os custos por lead, agendamento e fechamento usam o investimento até 21/10, período em que a clínica atendeu.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Outubro inteiro</div><h2>Google Ads</h2></div><span class="pill">3 fechamentos</span></div>
+      <div class="stats">
+        <div class="stat"><div class="label">Investido</div><div class="value num">R$ 2.403,67</div></div>
+        <div class="stat"><div class="label">Conversões</div><div class="value num">84</div></div>
+        <div class="stat"><div class="label">Custo/conv.</div><div class="value num">R$ 28,62</div></div>
+      </div>
+      <div class="hist">
+        <div class="sub-eyebrow">Funil na planilha · leads de 01 a 21/10</div>
+        <div class="hrow"><span>Leads</span><div class="track"><i style="width:100%"></i></div><b class="num">37</b></div>
+        <div class="hrow"><span>Responderam</span><div class="track"><i style="width:78.4%"></i></div><b class="num">29</b></div>
+        <div class="hrow"><span>Agendaram</span><div class="track"><i style="width:21.6%"></i></div><b class="num">8</b></div>
+        <div class="hrow"><span>Compareceram</span><div class="track"><i style="width:8.1%"></i></div><b class="num">3</b></div>
+        <div class="hrow"><span>Fecharam</span><div class="track"><i style="width:8.1%"></i></div><b class="num">3</b></div>
+      </div>
+      <div class="rates">
+        <div class="rate"><span class="label">Custo/lead</span><b class="num">R$ 46,96</b><small>até 21/10</small></div>
+        <div class="rate"><span class="label">Custo/agend.</span><b class="num up">R$ 217</b><small>até 21/10</small></div>
+        <div class="rate"><span class="label">Custo/fech.</span><b class="num up">R$ 579</b><small>até 21/10</small></div>
+      </div>
+      <p class="note">473 cliques a R$ 5,08 e taxa de conversão de 17,8% no mês. O lead do Google custa mais, mas <strong>78% respondem e 22% agendam</strong>. No fim, o agendamento e o fechamento saem mais baratos que no Meta.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Leads de outubro · pela data de entrada</div><h2>Semana a semana</h2></div><span class="pill">Agendamentos: 1, 7, 8</span></div>
+    <div class="scroll">
+      <table class="wtab">
+        <thead><tr><th>Semana</th><th>Leads</th><th>Resposta</th><th>Agend.</th><th>Fech.</th><th class="hide-sm">Meta · leads/agend.</th><th class="hide-sm">Google · leads/agend.</th></tr></thead>
+        <tbody>
+          <tr><td>01 a 07/10</td><td class="num">87</td><td class="num">44%</td><td class="num">1</td><td class="num">1</td><td class="num hide-sm">49 · 0</td><td class="num hide-sm">6 · 0</td></tr>
+          <tr><td>08 a 14/10</td><td class="num">66</td><td class="num">52%</td><td class="num">7</td><td class="num">3</td><td class="num hide-sm">39 · 2</td><td class="num hide-sm">12 · 4</td></tr>
+          <tr><td>15 a 21/10</td><td class="num">81</td><td class="num">52%</td><td class="num">8</td><td class="num">3</td><td class="num hide-sm">41 · 3</td><td class="num hide-sm">19 · 4</td></tr>
+          <tr class="tot"><td>Outubro</td><td class="num">234</td><td class="num">49%</td><td class="num">16</td><td class="num">7</td><td class="num hide-sm">129 · 5</td><td class="num hide-sm">37 · 8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Depois dos ajustes da primeira semana, <strong>os agendamentos passaram de 1 para 7 e 8 por semana</strong>, e a taxa de resposta subiu de 44% para 52%. O Google triplicou o volume de leads entre a primeira e a última semana.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Leads de outubro com consulta</div><h2>Do agendamento ao fechamento</h2></div><span class="pill">7 de 8 que compareceram fecharam</span></div>
+    <div class="chain">
+      <div class="link"><span class="label">Agendaram</span><span class="value num">16</span><span class="pct">10 já com status</span></div>
+      <div class="link"><span class="label">Compareceram</span><span class="value num">8</span><span class="pct">80% das consultas</span></div>
+      <div class="link"><span class="label">Em negociação</span><span class="value num">1</span><span class="pct">Gilgleison (Meta)</span></div>
+      <div class="link win"><span class="label">Fecharam</span><span class="value num">7</span><span class="pct">88% de quem compareceu</span></div>
+    </div>
+    <table class="ctab">
+      <thead><tr><th>Origem</th><th>Agend.</th><th>Compar.</th><th class="hide-sm">Faltou</th><th>Fech.</th></tr></thead>
+      <tbody>
+        <tr><td>Google Ads</td><td class="num">8</td><td class="num">3</td><td class="num hide-sm">2</td><td class="num">3</td></tr>
+        <tr><td>Meta Ads</td><td class="num">5</td><td class="num">3</td><td class="num hide-sm">0</td><td class="num">2</td></tr>
+        <tr><td>Sem identificação</td><td class="num">1</td><td class="num">1</td><td class="num hide-sm">0</td><td class="num">1</td></tr>
+        <tr><td>Indicação</td><td class="num">1</td><td class="num">1</td><td class="num hide-sm">0</td><td class="num">1</td></tr>
+        <tr><td>Instagram orgânico</td><td class="num">1</td><td class="num">0</td><td class="num hide-sm">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Ficam 6 agendamentos sem status na planilha: Eder e Igor (Meta) e Graciele e Mariana (Google), com consultas de 22 e 23/10, além de Katharine (Google, 24/11) e Raquel (Instagram, 02/12), já marcadas para depois das férias.</p>
+  </section>
+
+  <div class="row">
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Meta Ads · leads de outubro</div><h2>Criativos x resultado</h2></div></div>
+      <div class="scroll">
+        <table class="ctable">
+          <thead><tr><th>Criativo</th><th>Leads</th><th>Agend.</th><th class="hide-sm">Compar.</th><th>Fech.</th></tr></thead>
+          <tbody>
+            <tr class="top"><td class="cre"><b>Conselho</b><small>Estrutura aberta e Funil completo</small></td><td class="num">54</td><td class="num">1</td><td class="num hide-sm">1</td><td class="num">1</td></tr>
+            <tr class="top"><td class="cre"><b>Vídeo Parestesia</b><small>Funil completo · Laura</small></td><td class="num">16</td><td class="num">1</td><td class="num hide-sm">1</td><td class="num">1</td></tr>
+            <tr><td class="cre"><b>Se seu siso já doeu?</b><small>Funil completo · Laura</small></td><td class="num">27</td><td class="num">2</td><td class="num hide-sm">0</td><td class="num">0</td></tr>
+            <tr><td class="cre"><b>Se você tem o dente siso deitado</b><small>Estrutura aberta</small></td><td class="num">14</td><td class="num">0</td><td class="num hide-sm">0</td><td class="num">0</td></tr>
+            <tr><td class="cre"><b>Dente siso deitado (antigo)</b><small>Estrutura aberta</small></td><td class="num">14</td><td class="num">0</td><td class="num hide-sm">0</td><td class="num">0</td></tr>
+            <tr><td class="cre"><b>Siso perto do nervo</b><small>Estrutura aberta</small></td><td class="num">11</td><td class="num">0</td><td class="num hide-sm">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Conselho</strong> e <strong>Parestesia</strong> fecharam 1 paciente cada. O Se seu siso já doeu? gerou 2 agendamentos.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Nas conversas do mês</div><h2>O que travou</h2></div><span class="pill warn">Convênio lidera</span></div>
+      <div class="hist">
+        <div class="hrow"><span>Convênio ou plano</span><div class="track"><i style="width:100%;background:var(--c-meta1)"></i></div><b class="num">20</b></div>
+        <div class="hrow"><span>Outro procedimento</span><div class="track"><i style="width:25%;background:var(--gray)"></i></div><b class="num">5</b></div>
+        <div class="hrow"><span>ATM / DTM</span><div class="track"><i style="width:15%;background:var(--gray)"></i></div><b class="num">3</b></div>
+        <div class="hrow"><span>Mora longe</span><div class="track"><i style="width:15%;background:var(--gray)"></i></div><b class="num">3</b></div>
+        <div class="hrow"><span>SUS</span><div class="track"><i style="width:10%;background:var(--c-meta1)"></i></div><b class="num">2</b></div>
+        <div class="hrow"><span>Férias dos doutores</span><div class="track"><i style="width:10%;background:var(--gray)"></i></div><b class="num">2</b></div>
+        <div class="hrow"><span>Financeiro</span><div class="track"><i style="width:5%;background:var(--gray)"></i></div><b class="num">1</b></div>
+      </div>
+      <div class="legend"><span><i class="sw" style="background:var(--c-meta1)"></i>Buscava convênio, plano ou SUS</span><span><i class="sw" style="background:var(--gray)"></i>Outros motivos</span></div>
+      <p class="note">22 conversas esbarraram em convênio, plano ou SUS, em todos os canais. Dois pacientes do Meta não seguiram porque precisavam operar durante as férias dos doutores.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">A partir de 22/10</div><h2>Período de férias</h2></div><span class="pill warn">Planilha sem registros</span></div>
+    <div class="fer">
+      <div class="t"><span class="label">Meta · 22 a 31/10</span><b class="num">66 conversas</b><small>R$ 422,36 investidos · R$ 6,40 por conversa</small></div>
+      <div class="t g"><span class="label">Google · 22 a 31/10</span><b class="num">28 conversões</b><small>R$ 666,30 investidos · R$ 23,80 por conversão</small></div>
+      <div class="t w"><span class="label">Planilha</span><b>Sem leads após 21/10</b><small>Contatos das férias precisam ser registrados para o follow-up da volta</small></div>
+    </div>
+    <p class="note">Os anúncios seguem trazendo contatos durante as férias. Para virarem consulta na volta, <strong>cada contato precisa estar na planilha</strong> e receber retorno com a data de reabertura da agenda. No Google, a campanha está <strong>limitada pelo orçamento</strong>, sinal de que há mais procura do que verba.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Plano de ação</div><h2>Antes, durante e depois das férias</h2></div><span class="pill">Foco em fechamento</span></div>
+    <div class="phases">
+      <div class="ph-head-empty"></div>
+      <div class="ph-h p1"><b>Pré-férias</b><small>Até a saída da clínica</small></div>
+      <div class="ph-h p2"><b>Férias</b><small>Clínica sem atendimento</small></div>
+      <div class="ph-h p3"><b>Pós-férias</b><small>Retorno da agenda</small></div>
+
+      <div class="lane"><i style="background:var(--c-meta1)"></i>Meta Ads</div>
+      <div class="cell"><span class="st keep">Manter</span><p>Funil completo com a <strong>Parestesia</strong> e o novo <strong>Conselho</strong>. Sem mudanças de estrutura.</p></div>
+      <div class="cell"><span class="st down">Reduzir orçamento</span><p>Redução moderada da verba. Mantém presença e gera contatos para a <strong>agenda da volta</strong>.</p></div>
+      <div class="cell"><span class="st up">Testar</span><p>Retomar a verba e subir a <strong>campanha de teste de públicos</strong>.</p></div>
+
+      <div class="lane"><i style="background:var(--brand)"></i>Google Ads</div>
+      <div class="cell"><span class="st keep">Manter</span><p>Campanha estável depois do ajuste de palavras-chave. <strong>Sem alterações</strong>.</p></div>
+      <div class="cell"><span class="st keep">Manter orçamento</span><p>Mesmo orçamento. Quem busca a cirurgia agora já agenda para a volta.</p></div>
+      <div class="cell"><span class="st keep">Manter</span><p>Seguir com as últimas ações e avaliar ajustes só com os dados do período.</p></div>
+
+      <div class="lane"><i style="background:var(--good)"></i>Comercial</div>
+      <div class="cell"><span class="st focus">Fechar</span><p>Priorizar quem está em <strong>negociação</strong> e quem já passou por consulta. Encaixar avaliações antes da saída.</p></div>
+      <div class="cell"><span class="st keep">Agendar para a volta</span><p>Continuar respondendo os leads e já <strong>marcar consultas para o retorno</strong>.</p></div>
+      <div class="cell"><span class="st focus">Fechar</span><p>Agenda cheia na volta. <strong>Follow-up</strong> de todos os leads que entraram durante as férias.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Estratégia de campanhas</div><h2>Como as contas ficam</h2></div></div>
+    <div class="strat">
+      <div class="plat">
+        <h3><i style="background:var(--c-meta1)"></i>Meta Ads</h3>
+        <div class="camp2 on"><b>Funil completo</b><span class="badge on">Ativa</span><small>Parestesia + novo Conselho · concentra a verba · orçamento reduzido nas férias</small></div>
+        <div class="camp2 next"><b>Teste de públicos</b><span class="badge next">Na volta</span><small>Comparar públicos para achar o que mais agenda e fecha</small></div>
+        <div class="camp2 off"><b>Estrutura aberta</b><span class="badge off">Pausada</span><small>Volume barato sem qualidade · 83 conversas, 0 fechamentos</small></div>
+        <div class="camp2 off"><b>Remarketing</b><span class="badge off">Pausada</span><small>Pode voltar no pós-férias para reaquecer os leads do período</small></div>
+      </div>
+      <div class="plat">
+        <h3><i style="background:var(--brand)"></i>Google Ads</h3>
+        <div class="camp2 on"><b>Mix Palavras</b><span class="badge on">Ativa</span><small>Estabilizada · R$ 70 por dia · orçamento mantido nas férias</small></div>
+        <div class="camp2 off"><b>Core</b><span class="badge off">Pausada</span><small>Teste encerrado</small></div>
+        <p class="msg">No Google, a melhor decisão agora é <strong>não mexer</strong>. A campanha saiu do aprendizado e o lead do Google é o que mais agenda.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Durante as férias</div><h2>O que vamos acompanhar</h2></div></div>
+    <div class="kpiw">
+      <div class="t"><b>Custo por lead</b><small>Meta e Google, toda semana</small></div>
+      <div class="t"><b>Consultas marcadas para a volta</b><small>O principal resultado do período</small></div>
+      <div class="t"><b>Negociações em aberto</b><small>Bruna (Meta), Ernani (Google) e Gilgleison (Meta)</small></div>
+      <div class="t"><b>Registro na planilha</b><small>Todo contato das férias anotado para o follow-up</small></div>
+    </div>
+  </section>
+
+  <footer>Advance Digital · HL Bucomaxilo · Relatório de outubro de 2026</footer>
+</div>
+
+</div>
+<div class="panel" id="p-cmp" role="tabpanel" aria-labelledby="t-cmp" hidden>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div><div class="eyebrow">Comparativo · tráfego e comercial</div><h1>Outubro x Novembro</h1></div>
+      <div class="period">Out: 01 a 31/10 · Nov: Meta e planilha até 30/11, Google até 24/11</div>
+    </div>
+    <div class="bigcmp">
+      <div class="bc"><span class="label">Custo por resultado Google</span><div class="pair"><s class="num">R$ 28,62</s><b class="num">R$ 24,77</b></div><span class="chip good">13% mais barato</span></div>
+      <div class="bc"><span class="label">Custo por conversa Meta</span><div class="pair"><s class="num">R$ 8,01</s><b class="num">R$ 13,19</b></div><span class="chip bad">65% mais caro</span></div>
+      <div class="bc"><span class="label">Taxa de resposta</span><div class="pair"><s class="num">49%</s><b class="num">26%</b></div><span class="chip bad">caiu 23 pontos</span></div>
+      <div class="bc"><span class="label">Agendamentos</span><div class="pair"><s class="num">16</s><b class="num">10</b></div><span class="chip bad">6 a menos</span></div>
+    </div>
+  </header>
+
+  <section class="alert">
+    <div><div class="eyebrow">Leitura principal</div><h2>Os anúncios seguraram o custo. O gargalo foi a resposta.</h2></div>
+    <p>No Google, o custo por resultado <strong>ficou mais baixo</strong> e a taxa de conversão subiu. No Meta, o custo subiu porque a Estrutura aberta, que trazia volume barato e sem qualidade, saiu do ar. Já do lado do atendimento, a taxa de resposta caiu de <strong>49% para 26%</strong>, e no Google de 78% para 27%. Os leads chegaram, mas a maioria não seguiu a conversa. É isso que explica a queda de agendamentos. Na última semana do mês a resposta voltou a 47%.</p>
+  </section>
+
+  <div class="row">
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Plataformas</div><h2>Anúncios</h2></div><span class="pill">Google melhorou</span></div>
+      <div class="vs2"><div class="vrow2 h"><span>Métrica</span><span class="h2">Outubro</span><span class="h2">Novembro</span><span class="h2">Variação</span></div><div class="vrow2"><span>Investimento por dia<small>Meta até 30/11 · Google até 24/11</small></span><span class="o num">R$ 134</span><span class="n num">R$ 100</span><span class="dl flat">-25%</span></div><div class="vrow2"><span>Meta · custo por conversa<small>plataforma</small></span><span class="o num">R$ 8,01</span><span class="n num">R$ 13,19</span><span class="dl bad">+65%</span></div><div class="vrow2"><span>Meta · conversas por dia<small>plataforma</small></span><span class="o num">7,1</span><span class="n num">3,1</span><span class="dl bad">-56%</span></div><div class="vrow2"><span>Google · custo por conversão<small>plataforma</small></span><span class="o num">R$ 28,62</span><span class="n num">R$ 24,77</span><span class="dl good">-13%</span></div><div class="vrow2"><span>Google · taxa de conversão<small>conversões por clique</small></span><span class="o num">17,8%</span><span class="n num">20,4%</span><span class="dl good">+2,6 p.p.</span></div><div class="vrow2"><span>Google · conversões por dia<small>plataforma</small></span><span class="o num">2,7</span><span class="n num">2,4</span><span class="dl flat">-11%</span></div></div>
+      <p class="note">O Meta de outubro inclui a Estrutura aberta (83 conversas a R$ 3,36), pausada depois. Sem ela, o Funil completo saía a R$ 10,55 em outubro e fechou novembro em R$ 13,19.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Planilha</div><h2>Comercial</h2></div><span class="pill warn">Resposta em queda</span></div>
+      <div class="vs2"><div class="vrow2 h"><span>Métrica</span><span class="h2">Outubro</span><span class="h2">Novembro</span><span class="h2">Variação</span></div><div class="vrow2"><span>Leads na planilha<small>Out: 01 a 21 · Nov: 01 a 30</small></span><span class="o num">234</span><span class="n num">184</span><span class="dl flat">-21%</span></div><div class="vrow2"><span>Taxa de resposta<small>todos os canais</small></span><span class="o num">49%</span><span class="n num">26%</span><span class="dl bad">-23 p.p.</span></div><div class="vrow2"><span>Agendamentos<small>leads do mês</small></span><span class="o num">16</span><span class="n num">10</span><span class="dl bad">-38%</span></div><div class="vrow2"><span>Compareceram<small>leads do mês</small></span><span class="o num">8</span><span class="n num">6</span><span class="dl bad">-25%</span></div><div class="vrow2"><span>Fechamentos no mês<small>pela data da consulta</small></span><span class="o num">18</span><span class="n num">3</span><span class="dl bad">-15</span></div></div>
+      <p class="note">Outubro teve 18 fechamentos, 11 deles de leads da nova gestão. Novembro fechou com 3: Helen (lead de setembro), Reinaldo (indicação) e Caroline (Instagram orgânico). Pedro, Ivane, Aline e Silvana seguem em negociação.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Planilha · por canal</div><h2>Meta x Google, mês a mês</h2></div></div>
+    <div class="vs2"><div class="vrow2 h"><span>Métrica</span><span class="h2">Outubro</span><span class="h2">Novembro</span><span class="h2">Variação</span></div><div class="vrow2"><span>Meta · leads<small>planilha</small></span><span class="o num">129</span><span class="n num">69</span><span class="dl flat">-47%</span></div><div class="vrow2"><span>Meta · resposta<small>planilha</small></span><span class="o num">38%</span><span class="n num">23%</span><span class="dl bad">-15 p.p.</span></div><div class="vrow2"><span>Meta · agendamentos<small>planilha</small></span><span class="o num">5</span><span class="n num">4</span><span class="dl bad">-1</span></div><div class="vrow2"><span>Google · leads<small>planilha</small></span><span class="o num">37</span><span class="n num">48</span><span class="dl good">+30%</span></div><div class="vrow2"><span>Google · resposta<small>planilha</small></span><span class="o num">78%</span><span class="n num">27%</span><span class="dl bad">-51 p.p.</span></div><div class="vrow2"><span>Google · agendamentos<small>planilha</small></span><span class="o num">8</span><span class="n num">2</span><span class="dl bad">-6</span></div></div>
+    <p class="note">Os dois canais perderam resposta na mesma proporção. Se fosse problema de anúncio, um canal cairia e o outro não. Por isso a prioridade é o <strong>follow-up dos 137 contatos sem resposta</strong> de novembro.</p>
+  </section>
+
+  <footer>Advance Digital · HL Bucomaxilo · Comparativo outubro x novembro · atualizado em 04/12/2026</footer>
+</div>
+
+</div>
+<div class="panel" id="p-his" role="tabpanel" aria-labelledby="t-his" hidden>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div><div class="eyebrow">Histórico comercial · planilha de leads</div><h1>Maio a novembro</h1></div>
+      <div class="period">Médias de maio a outubro de 2026 · novembro completo</div>
+    </div>
+    <div class="kpis five">
+      <div class="kpi"><span class="label">Leads por mês</span><span class="value num">285</span><span class="sub">média mensal</span></div>
+      <div class="kpi"><span class="label">Agendamentos</span><span class="value num">28</span><span class="sub">por mês · 9,8% dos leads</span></div>
+      <div class="kpi"><span class="label">Consultas</span><span class="value num">24</span><span class="sub">por mês · meta da clínica: 27</span></div>
+      <div class="kpi feature"><span class="label">Fechamentos</span><span class="value num">17</span><span class="sub">por mês · 6% dos leads</span></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Funil médio · maio a outubro</div><h2>De cada 100 leads</h2></div><span class="pill">Base para metas</span></div>
+    <div class="chain">
+      <div class="link"><span class="label">Leads</span><span class="value num">100</span><span class="pct">45% respondem</span></div>
+      <div class="link"><span class="label">Agendam</span><span class="value num">10</span><span class="pct">9,8% dos leads</span></div>
+      <div class="link"><span class="label">Comparecem</span><span class="value num">8,5</span><span class="pct">85% dos agendados</span></div>
+      <div class="link win"><span class="label">Fecham</span><span class="value num">6</span><span class="pct">72% de quem comparece</span></div>
+    </div>
+    <p class="note">Esse é o funil real da clínica nos últimos seis meses. Para chegar à <strong>meta de 27 consultas por mês</strong>, mantendo essas taxas, são necessários cerca de <strong>320 leads e 32 agendamentos</strong> por mês, o que só aconteceu em agosto e setembro.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Mês a mês</div><h2>Leads x fechamentos</h2></div></div>
+    <svg viewBox="0 0 760 300" class="combo" role="img" aria-label="Leads e fechamentos por mês, de maio a novembro"><line x1="48" x2="720" y1="266.0" y2="266.0" class="grid"/><text x="42" y="270.0" class="ax" text-anchor="end">0</text><line x1="48" x2="720" y1="206.5" y2="206.5" class="grid"/><text x="42" y="210.5" class="ax" text-anchor="end">100</text><line x1="48" x2="720" y1="147.0" y2="147.0" class="grid"/><text x="42" y="151.0" class="ax" text-anchor="end">200</text><line x1="48" x2="720" y1="87.5" y2="87.5" class="grid"/><text x="42" y="91.5" class="ax" text-anchor="end">300</text><line x1="48" x2="720" y1="28.0" y2="28.0" class="grid"/><text x="42" y="32.0" class="ax" text-anchor="end">400</text><text x="726" y="270.0" class="ax">0</text><text x="726" y="222.4" class="ax">5</text><text x="726" y="174.8" class="ax">10</text><text x="726" y="127.2" class="ax">15</text><text x="726" y="79.6" class="ax">20</text><text x="726" y="32.0" class="ax">25</text><rect x="67.2" y="129.7" width="57.6" height="136.3" rx="5" fill="var(--brand)" opacity=".45"/><text x="96.0" y="256" class="ax" text-anchor="middle" style="font-weight:800">229</text><text x="96.0" y="290" class="ax" text-anchor="middle" style="font-weight:800">Mai</text><rect x="163.2" y="107.1" width="57.6" height="158.9" rx="5" fill="var(--brand)" opacity=".45"/><text x="192.0" y="256" class="ax" text-anchor="middle" style="font-weight:800">267</text><text x="192.0" y="290" class="ax" text-anchor="middle" style="font-weight:800">Jun</text><rect x="259.2" y="73.2" width="57.6" height="192.8" rx="5" fill="var(--brand)" opacity=".45"/><text x="288.0" y="256" class="ax" text-anchor="middle" style="font-weight:800">324</text><text x="288.0" y="290" class="ax" text-anchor="middle" style="font-weight:800">Jul</text><rect x="355.2" y="75.6" width="57.6" height="190.4" rx="5" fill="var(--brand)" opacity=".45"/><text x="384.0" y="256" class="ax" text-anchor="middle" style="font-weight:800">320</text><text x="384.0" y="290" class="ax" text-anchor="middle" style="font-weight:800">Ago</text><rect x="451.2" y="66.1" width="57.6" height="199.9" rx="5" fill="var(--brand)" opacity=".45"/><text x="480.0" y="256" class="ax" text-anchor="middle" style="font-weight:800">336</text><text x="480.0" y="290" class="ax" text-anchor="middle" style="font-weight:800">Set</text><rect x="547.2" y="126.8" width="57.6" height="139.2" rx="5" fill="var(--brand)" opacity=".45"/><text x="576.0" y="256" class="ax" text-anchor="middle" style="font-weight:800">234</text><text x="576.0" y="290" class="ax" text-anchor="middle" style="font-weight:800">Out</text><rect x="643.2" y="156.5" width="57.6" height="109.5" rx="5" fill="var(--brand)" opacity=".45"/><text x="672.0" y="256" class="ax" text-anchor="middle" style="font-weight:800">184</text><text x="672.0" y="290" class="ax" text-anchor="middle" style="font-weight:800">Nov</text><line x1="48" x2="720" y1="104.2" y2="104.2" stroke="var(--good)" stroke-width="2" stroke-dasharray="6 5"/><text x="54" y="98.2" class="ax" style="fill:var(--good);font-weight:800">média 17 fechamentos</text><polyline class="ln" points="96.0,151.8 192.0,94.6 288.0,104.2 384.0,123.2 480.0,56.6 576.0,94.6 672.0,237.4"/><circle cx="96.0" cy="151.8" r="4.5" class="dot"/><text x="96.0" y="141.8" class="vl" text-anchor="middle">12</text><circle cx="192.0" cy="94.6" r="4.5" class="dot"/><text x="192.0" y="84.6" class="vl" text-anchor="middle">18</text><circle cx="288.0" cy="104.2" r="4.5" class="dot"/><text x="288.0" y="94.2" class="vl" text-anchor="middle">17</text><circle cx="384.0" cy="123.2" r="4.5" class="dot"/><text x="384.0" y="113.2" class="vl" text-anchor="middle">15</text><circle cx="480.0" cy="56.6" r="4.5" class="dot"/><text x="480.0" y="46.6" class="vl" text-anchor="middle">22</text><circle cx="576.0" cy="94.6" r="4.5" class="dot"/><text x="576.0" y="84.6" class="vl" text-anchor="middle">18</text><circle cx="672.0" cy="237.4" r="4.5" class="dot"/><text x="672.0" y="227.4" class="vl" text-anchor="middle">3</text></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--brand);opacity:.45"></i>Leads registrados (eixo da esquerda)</span><span><i class="sw" style="background:var(--ink);height:3px;border-radius:2px"></i>Fechamentos (eixo da direita)</span><span><i class="sw" style="background:var(--good);height:3px;border-radius:2px"></i>Média de fechamentos</span></div>
+    <div class="scroll">
+      <table class="wtab htab">
+        <thead><tr><th>Mês</th><th>Leads</th><th>Resposta</th><th>Agend.</th><th>% agend.</th><th class="hide-sm">Consultas</th><th>Fech.</th><th>% fech.</th></tr></thead>
+        <tbody><tr><td>Mai</td><td class="num">229</td><td class="num ">sem registro</td><td class="num">23</td><td class="num ok">10,0%</td><td class="num hide-sm">17</td><td class="num">12</td><td class="num bad">5,2%</td></tr><tr><td>Jun</td><td class="num">267</td><td class="num bad">25%</td><td class="num">30</td><td class="num ok">11,2%</td><td class="num hide-sm">23</td><td class="num">18</td><td class="num ok">6,7%</td></tr><tr><td>Jul</td><td class="num">324</td><td class="num ok">48%</td><td class="num">30</td><td class="num bad">9,3%</td><td class="num hide-sm">23</td><td class="num">17</td><td class="num bad">5,2%</td></tr><tr><td>Ago</td><td class="num">320</td><td class="num ok">48%</td><td class="num">32</td><td class="num ok">10,0%</td><td class="num hide-sm">28</td><td class="num">15</td><td class="num bad">4,7%</td></tr><tr><td>Set</td><td class="num">336</td><td class="num ok">56%</td><td class="num">37</td><td class="num ok">11,0%</td><td class="num hide-sm">30</td><td class="num">22</td><td class="num ok">6,5%</td></tr><tr><td>Out</td><td class="num">234</td><td class="num ok">49%</td><td class="num">16</td><td class="num bad">6,8%</td><td class="num hide-sm">21</td><td class="num">18</td><td class="num ok">7,7%</td></tr><tr><td>Nov</td><td class="num">184</td><td class="num bad">26%</td><td class="num">10</td><td class="num bad">5,4%</td><td class="num hide-sm">8</td><td class="num">3</td><td class="num bad">1,6%</td></tr><tr class="tot"><td>Média mai a out</td><td class="num">285</td><td class="num">45%</td><td class="num">28</td><td class="num">9,8%</td><td class="num hide-sm">24</td><td class="num">17</td><td class="num">6,0%</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">Verde: acima da média. Laranja: abaixo. <strong>Setembro foi o melhor mês</strong>, com 37 agendamentos e 22 fechamentos. Em outubro, as consultas incluem leads antigos que voltaram, por isso passam dos agendamentos. Novembro já está completo. As médias de referência seguem de maio a outubro para não misturar o mês de retorno das férias.</p>
+  </section>
+
+  <div class="row">
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Por origem · junho a outubro</div><h2>Qual lead vira paciente</h2></div></div>
+      <table class="ctab">
+        <thead><tr><th>Origem</th><th>Leads</th><th>Agend.</th><th>Fech.</th><th>Lead → paciente</th></tr></thead>
+        <tbody>
+          <tr><td>Indicação</td><td class="num">19</td><td class="num">13</td><td class="num">9</td><td class="num">47%</td></tr>
+          <tr><td>Google Ads</td><td class="num">274</td><td class="num">47</td><td class="num">21</td><td class="num">7,7%</td></tr>
+          <tr><td>Facebook e Instagram</td><td class="num">954</td><td class="num">64</td><td class="num">31</td><td class="num">3,2%</td></tr>
+          <tr><td>Sem identificação</td><td class="num">219</td><td class="num">14</td><td class="num">5</td><td class="num">2,3%</td></tr>
+        </tbody>
+      </table>
+      <p class="note">O lead do <strong>Google agenda 17% das vezes</strong>, contra 7% do Facebook e Instagram, e vira paciente mais que o dobro. O Facebook e Instagram compensa no volume: é a origem com mais fechamentos no total. Contagem pelos leads do próprio mês, segundo o balanço da planilha.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><div class="eyebrow">Para usar de referência</div><h2>Metas por etapa</h2></div></div>
+      <div class="kpiw two">
+        <div class="t"><b>Resposta acima de 45%</b><small>Média histórica. Novembro fechou em 26%.</small></div>
+        <div class="t"><b>10% dos leads agendando</b><small>Cerca de 28 agendamentos por mês.</small></div>
+        <div class="t"><b>85% de comparecimento</b><small>Lembrete na véspera ajuda a manter.</small></div>
+        <div class="t"><b>70% de fechamento</b><small>De quem comparece à consulta.</small></div>
+        <div class="t"><b>27 consultas por mês</b><small>Meta da clínica. Média atual: 24.</small></div>
+        <div class="t"><b>17 pacientes por mês</b><small>Cerca de R$ 68 mil pelo ticket médio de R$ 4.000.</small></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><div><div class="eyebrow">Sobre os dados</div><h2>Como esse histórico foi montado</h2></div></div>
+    <p class="note">Os números vêm do balanço mensal da planilha de leads. Maio junta as abas "mai" e "Maio". <strong>Março e abril ficaram de fora das médias</strong>: março tem registro só até dia 12 e abril não tem agendamentos e comparecimentos preenchidos. A taxa de resposta começou a ser registrada em junho, então a média de 45% considera junho a outubro. Outubro usa os 234 leads do período de atendimento (01 a 21/10).</p>
+  </section>
+
+  <footer>Advance Digital · HL Bucomaxilo · Histórico comercial 2026</footer>
+</div>
+
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(id){
+    tabs.forEach(function(t){var on=t.id===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    try{localStorage.setItem('hl-tab2',id)}catch(e){}
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id)});});
+  var saved=null;try{saved=localStorage.getItem('hl-tab2')}catch(e){}
+  if(location.hash==='#outubro')saved='t-out'; if(location.hash==='#comparativo')saved='t-cmp'; if(location.hash==='#novembro')saved='t-nov'; if(location.hash==='#historico')saved='t-his'; if(location.hash==='#atualizacao')saved='t-atu';
+  if(saved&&document.getElementById(saved))show(saved);
+})();
+</script>
+
 </html>
